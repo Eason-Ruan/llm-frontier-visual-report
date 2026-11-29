@@ -1,0 +1,33 @@
+\section{The cost of training a frontier model}
+\label{sec:training-cost}
+
+The financial comparison leaves a more specific question. How large is the cost of one training run compared with the resources available to a research group? We first estimate how costs vary across models, then use a named run as a benchmark. Finally, we examine whether the distribution of notable models changed during the same period.
+
+\subsection{A single run as a benchmark}
+
+The cost panel places each model at its publication date and estimated pre-training compute cost in 2023 US dollars. Among the 288 records from 2023--2026 at or above \$0.8 million, 29 have a cost estimate in the Epoch source. For the other 259, the dashboard multiplies training compute by \$\(4\times10^{-18}\) per floating-point operation (FLOP). A logarithmic axis keeps million-dollar and hundred-million-dollar runs visible together. Color identifies the sector assigned from the organization name and marker shape distinguishes open and closed weights. A linear fit to log cost against time gives a factor of 1.83 per year for this selected sample~\cite{epoch}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ch3-costs.pdf}
+\caption{Model-level training cost and institutional funding on logarithmic scales. The print view includes all 288 cost observations, including one FLOP proxy above the dashboard's \$800 million axis limit. At right, the dashed line marks the estimated cost of one GPT-4.5 run (\$366 million). Asterisks denote illustrative academic budgets.}
+\label{fig:ch3-costs}
+\end{figure}
+
+Figure~\ref{fig:ch3-costs}a makes clear why both the cost and the access label matter. In 2025, the Epoch cost field gives \$218 million for Grok 3, \$366 million for GPT-4.5 and \$388 million for Grok 4, all closed-weight releases. Switching the dashboard's model filter to open weights still leaves expensive runs, including a \$156 million FLOP-based estimate for Llama Nemotron Ultra 253B. The selector updates the scatterplot and its fit. Readers can box-zoom around the 2025 releases and hover to identify each model. The proxies dominate the sample, so we use a model with a source cost estimate, GPT-4.5, as the reference for the funding comparison.
+
+Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}b). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
+
+\clearpage
+\subsection{Who produced notable models?}
+
+The origin, compute and spending panels in Figure~\ref{fig:ch3-institutions} approach participation from three directions. The AI Index classifies each year's notable models by developer sector. A 100\% stacked bar preserves the distinction between work led by academia alone and industry--academia collaborations. From 2023 to 2025, the share attributed to academia alone fell from 15.1\% to 3.1\% to 1.1\%. The collaboration share fell from 25.2\% to 5.3\%, while industry alone rose from 58.0\% to 91.6\%~\cite{aiindex}. These are shares of the notable-model sample. They answer a different question from the counts of published papers in the preceding chapter.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ch3-institutions.pdf}
+\caption{The three institutional views in the dashboard. Joint denotes industry--academia collaboration. The compute sample contains six academic and eleven industry cases selected for display. Lab spending is reported at the annual level and includes different expense categories across years.}
+\label{fig:ch3-institutions}
+\end{figure}
+
+The compute and spending views put the change in model origins in perspective. In the dashboard's selected compute examples, the largest academic-sector run is \(3.2\times10^{24}\) FLOPs, compared with \(6.6\times10^{26}\) for the largest industry run, a roughly 200-fold difference between the plotted maxima. The sample is too small to establish a ceiling for universities. The annual spending panel puts the cost of an individual run beside a year of operations. Its rounded displays rise from \$4 billion to \$16 billion for OpenAI and from \$2.5 billion to \$7 billion for Anthropic in 2024--2025. The expense categories behind these totals vary by year. On the consistently defined R\&D line in the underlying data, OpenAI rises from \$4.0 billion to \$8.3 billion and Anthropic from \$1.5 billion to \$4.1 billion~\cite{aiindex}. Taken together, the cost and sector evidence shows how large the resource gap can be. It leaves open whether cost caused any particular model to lose its place on Arena, and how open-model activity changed away from the top ranks.
