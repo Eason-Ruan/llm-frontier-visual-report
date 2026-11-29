@@ -4,13 +4,13 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries From Open Labs to Closed Empires?\par}
-\vspace{4pt}
+\vspace{3pt}
 {\large A visual analysis of the large language model frontier, 2023--2026\par}
-\vspace{9pt}
-{Ruan Lixin, Qi Yingying, Wong Yan Yuet, Wang Ling and Huang Shan\par}
-{The University of Hong Kong\par}
+\vspace{6pt}
+{\small Ruan Lixin (3036838453), Qi Yingying (3036791019), Wong Yan Yuet (3036656879),\\
+Wang Ling (3036839055) and Huang Shan (3036807507)\par}
 \vspace{2pt}
-{\small COMP7507 Visualization \& Visual Analytics (2026--27, Semester~1) \textperiodcentered{} Group~3\par}
+{\small The University of Hong Kong \textperiodcentered{} COMP7507 Visualization \& Visual Analytics (2026--27, Semester~1) \textperiodcentered{} Group~3\par}
 \end{center}
 \begin{abstract}
 Arena ranks language models through users' pairwise comparisons of their responses. On 22 May 2023, Vicuna led the first monthly snapshot in our series. By September 2026, all ten leading entries came from three organizations and had proprietary weights. We built an interactive visual analysis to ask how far this concentration extended. Monthly rank and license views reveal that open-weight models briefly recovered first place in early 2025 and still occupied nine of the final fifty leading positions. Financial and publication data also diverged. Alphabet and Meta both grew their sales from 2023 to 2024 while publishing fewer indexed AI papers. At the same time, estimated training costs at the upper end reached hundreds of millions of dollars. Beyond the leaderboard, the proprietary share of recorded Arena evaluations rose while the number of new Hugging Face repositories per quarter nearly tripled over the same eight quarters. The evidence supports concentration at the top of one benchmark alongside continued model publication on an open platform. It leaves open how costs affect entry and which models businesses actually use.
@@ -19,9 +19,9 @@ Arena ranks language models through users' pairwise comparisons of their respons
 \addcontentsline{toc}{section}{Introduction}
 On 22 May 2023, models developed by academic and community teams held several of the leading positions on Arena. Vicuna-13B ranked first, Berkeley's Koala ranked fourth, and Stanford's Alpaca ranked seventh. Google also appeared near the top. In the September 2026 snapshot, the first ten positions belonged to Anthropic, Google and Meta. Taken alone, these two lists suggest that independent and academic developers lost the ability to compete. They also compare a leaderboard of thirteen entries with one of 401. Before looking for an explanation, we need to know how much of the apparent shift survives a comparable choice of ranks and dates~\cite{arena,chiang}.
 
-Our initial proposal offered three possible explanations. Expensive training might restrict entry, resources and attention might shift towards the largest organizations, and business adoption might favor proprietary systems. Each suggests a different observation. A cost barrier concerns the budget for a training run. A shift in evaluation concerns which models Arena users encountered. An adoption claim requires evidence about what firms use. We designed the five dashboards around those distinctions and returned to individual organizations at the end to see which comparisons the data could sustain.
+Our project pursues three concrete objectives: (1) to measure how Arena leaderboard composition, license tiers and the open-versus-closed frontier rank gap evolved across comparable snapshots; (2) to test our proposal's three candidate explanations—training-cost barriers, organizational scale and attention shifts, and enterprise adoption—across five coordinated dashboards without conflating distinct populations; and (3) to link those tracks at the organization level to verify where evidence aligns and where data coverage ends.
 
-Throughout, \emph{open-weight} describes a release whose trained weights are available, including releases with use restrictions. The interface also distinguishes Apache- or MIT-licensed releases within this group. An organization's sector and a model's weight access are separate attributes. A company can release both open-weight and proprietary models. We use \emph{frontier} for the leading ranks in Arena's overall text leaderboard, where ratings reflect comparisons by participating users. The later chapters retain their own populations, from notable models in the training data to U.S. employer businesses in the adoption survey.
+Throughout, \emph{open-weight} describes a release whose trained weights are available, including releases with use restrictions (with Apache/MIT releases distinguished in the interface). An organization's sector and a model's weight access are separate attributes, since one company can release both open-weight and proprietary models. We use \emph{frontier} for leading ranks in Arena's overall text leaderboard, while later chapters retain their own populations, from notable models in Epoch data to U.S. employer businesses in Census BTOS.
 
 \subsection*{Highlights of work}
 \begin{itemize}[leftmargin=1.35em,topsep=1.5pt,itemsep=1.5pt]
