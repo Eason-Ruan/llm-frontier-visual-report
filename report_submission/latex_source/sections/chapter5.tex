@@ -1,0 +1,42 @@
+\section{A linked comparison of Google and DeepSeek}
+\label{sec:synthesis}
+The previous chapters measure different aspects of concentration. A model can lead a preference ranking while receiving a small share of the recorded evaluations, and the cost of a particular training run tells us little about its developer's total spending. The synthesis dashboard lets a reader select the same organization across these measures. The central question is whether the differences seen at the level of the whole leaderboard also appear in individual histories.
+
+\subsection{How much does the choice of snapshot matter?}
+The first view, \emph{The shift}, returns to the two ends of the overall Arena series. Its first snapshot, on 8 May 2023, contains ten entries, all open-weight. Chapter~1 takes the last available snapshot in each month. By its first monthly observation, on 22 May, the pool already contained thirteen models, including Google's proprietary PaLM~2 at rank~2. Even within the first month, which organizations occupied the top ranks depended on which models had entered the pool~\cite{arena}.
+
+On 11 September 2026, all ten highest-rated entries in a pool of 401 had proprietary weights. Seven came from Anthropic, two from Google and one from Meta. In the Top~50 of that same snapshot, eight models (16\%) met the project's permissive-license criterion, and a ninth brought the open-weight count to 18\% when restricted licenses were included. The overview shows the rating bars in rank order and colors each by access. Its truncated rating axes make adjacent entries readable. Below them the vote-share line and quarterly repository bars revisit Chapter~4's two populations. Only the Arena series extends into 2026. Its September snapshot is later than the last repository observation~\cite{arena,aiindex,hf}.
+
+\subsection{What does following one organization reveal?}
+In \emph{Compare the evidence}, the organization selector links the monthly best-rank line, individual estimates of training compute cost, monthly share of recorded votes and the listed share-price panel. The inverted rank axis places first at the top. Its log option expands the space between the leading ranks. The cost plot uses a logarithmic dollar axis for estimates of at least \$10,000 in 2023 dollars, colors points by model access and outlines the selected organization's points. The market panel indexes each of five listed share prices to 100 in January 2023. A direct ticker match exists for two of the 22 selectable organizations, Google and Meta~\cite{arena,epoch,yahoo}.
+
+\begin{table}[H]
+\centering\small
+\caption{Two organization selections in the linked view. Rank and vote share end in September 2026. Cost is the maximum model estimate available for each organization.}
+\label{tab:ch5cases}
+\begin{tabularx}{\linewidth}{@{}lX X@{}}
+\toprule
+Measure & Google & DeepSeek\\
+\midrule
+First monthly best rank & 2 (May 2023) & 15 (February 2024)\\
+Months at rank 1 & June 2025--January 2026 & January--February 2025\\
+Latest rank and vote share & 6 and 13.2\% & 41 and 4.3\%\\
+Maximum observed cost & \$30.72M, December 2023 & \$6.77M, January and May 2025\\
+Models with cost estimates & 15 & 4\\
+Listed price series & Alphabet (GOOGL) & No direct match\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+Selecting \emph{Google} highlights an organization with records on all four panels (Table~\ref{tab:ch5cases}). Eight consecutive months at rank~1 left a conspicuous plateau in the rank view, ending in January 2026. The highest Google cost estimate in this sample, \$30.72 million for Gemini~1.0 Ultra, dates to December 2023. Its position on the time axis matters. Assigning that estimate to the models that led in 2025 would link different releases. Alphabet's share-price index reached 383.44 in September 2026, relative to 100 in January 2023. It reflects the listed group, including activities outside model development.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ch5_google_selection.jpg}\\[2pt]
+\includegraphics[width=\linewidth]{figures/ch5_deepseek_selection.jpg}
+\caption{Two selections in the live synthesis dashboard, cropped to the rank and training-cost panels. Google is selected above and DeepSeek below. A stronger line reveals the selected rank history. Outlined cost points show which model estimates can be matched to that organization.}
+\label{fig:ch5linked}
+\end{figure}
+
+Switching to \emph{DeepSeek} reveals a different history (Figure~\ref{fig:ch5linked}). Its best model reached first in January and February 2025, then stood at rank~41 by September 2026, when the organization still accounted for 4.3\% of recorded votes. Four open-weight releases have cost estimates in the linked sample, from \$5.39 million for DeepSeek-V3 to \$6.77 million for DeepSeek-R1. No listed series is assigned to DeepSeek, so the five indexed stocks remain peer context. The comparison establishes a specific exception to persistent proprietary leadership. An open-weight model reached first place during the observed period. The final snapshot shows concentration in the ten highest positions, alongside the continued presence of open-weight models farther down the rankings. Whether one firm's spending caused a particular rank, or whether leaderboard success translated into business adoption, remains outside the observations linked here.

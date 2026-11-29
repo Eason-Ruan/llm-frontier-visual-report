@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{reportstyle}
+\pagestyle{plain}
+\newcommand{\usefield}[2]{\par\noindent\textbf{#1.} #2\par}
+\newenvironment{promptlist}{\begin{list}{}{\setlength{\leftmargin}{1.25em}\setlength{\rightmargin}{0pt}\setlength{\topsep}{0.2em}\setlength{\itemsep}{0.4em}\setlength{\parsep}{0pt}}}{\end{list}}
+\newcommand{\aprompt}[2]{\item \textit{#1.} \textquotedblleft{}#2\textquotedblright{}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries AI Usage Report}\par\vspace{0.4em}
+{\large From Open Labs to Closed Empires?}\par
+\end{center}
+\noindent This report describes the use of AI in preparing the proposal, building the five dashboards and writing the project report. Selected prompts are presented in English.
+\section{Proposal}
+\usefield{Work assisted}{Huang Shan used a local AI coding assistant to draft the proposal from the group's project materials, identify additional datasets and map data fields to proposed charts. After members examined the data available for each chapter, the assistant helped revise the storyline and proposal.}
+\usefield{Tool and model}{Local coding assistant with access to project files. The proposal record does not identify the product or model.}
+\usefield{Prompts used}{Three representative prompts selected from 19 logged proposal-stage prompts (P1--P19).}
+\begin{promptlist}
+\aprompt{Proposal draft}{The \texttt{proj} folder in the current directory contains an HTML file with the group project requirements, our project idea and some corresponding datasets, and the proposal template. First summarize the project for yourself (there is no need to output the summary). Then use the available materials to write the proposal, following the template requirements and the direction of the project.}
+\aprompt{Data search}{We think the topic of AI and economics could be broadened or explored in greater depth. Please help me find more datasets related to it.}
+\aprompt{Chart specifications}{Using the current proposal and storyline documents, work out what to use in each part of the story. For each step, specify which field from which dataset to use and what chart or table to draw.}
+\end{promptlist}
+
+\section{Building the demo}
+\subsection{Shared website}
+\usefield{Work assisted}{Huang Shan used AI to integrate the chapter dashboards into a Python and HTML website, standardize the interface language and revise the opening narrative.}
+\usefield{Tool and model}{OpenAI Codex, identified in the coordinator's record as belonging to the GPT-6/Codex family.}
+\usefield{Prompts used}{}
+\begin{promptlist}
+\aprompt{Interface language}{Please change the website so that all of its content is in English.}
+\aprompt{Opening narrative}{Please revise the wording of the 00 Preface slightly. Instead of introducing the research question, start from our motivation (the project objective in the proposal) and explain what the project will cover.}
+\end{promptlist}
+
+\subsection{Chapter 1. Leaderboard changes}
+\usefield{Work assisted}{During integration, Huang Shan asked Codex to change the overview figure so that readers could see the frontier rank gap directly. Ruan Lixin developed the chapter dashboard and led the shared website redesign. Ruan's own use of AI is undocumented.}
+\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family), for the coordinator's integration work.}
+\usefield{Prompt used}{}
+\begin{promptlist}
+\aprompt{Figure choice}{In the Chapter 1 overview on the main report page, replace Figure 1.2 with the main frontier gap chart. Leave everything else as it is.}
+\end{promptlist}
+
+\clearpage
+\subsection{Chapter 2. Companies and labs}
+\usefield{Work assisted}{Qi Yingying used AI to prototype the dashboard in Plotly and Dash, estimate monthly market capitalization from share prices and share counts, and separate company revenue from lab revenue run rates. During integration, Copilot helped revise the ECharts views, link company selections across charts and write tests for clearing a selection.}
+\usefield{Tool and model}{GitHub Copilot in Visual Studio Code with automatic model selection. The recorded model was Copilot Fusion (\texttt{gpt-6-luna}).}
+\usefield{Prompts used}{}
+\begin{promptlist}
+\aprompt{Comparison across views}{The dashboard is too cluttered. I have no idea where to look. There is no clear focus, and it feels as if the data have just been piled together. Here are some examples. (1) We are studying 2023--2026. Do not show dates outside that range. (2) The charts do not interact. They need to interact with one another the way charts do in Tableau. (3) Our title refers to both big companies and labs, but the chart does not show this at all. We want to compare how the two groups have developed. (4) You have not followed the Chapter 2 feedback. It says that the chart types need changing, and none have changed. (5) The filters at the top have no effect on the charts below. (6) The same color represents different companies in different charts, which is confusing. The charts need to convey the theme together. If each one stands alone, there is no point in putting them together. Reread my previous requirements, think them through and generate the dashboard again.}
+\aprompt{Dashboard structure}{The current layout is poor. Adjust it to match the picture. (1) Put How to Use to the right of the title. (2) Make the filter panel narrower and taller. (3) Give Scale Change one column. (4) Put AI Lab Revenue Run Rate and Revenue Scale in the upper right. (5) Leave Academic Output as it is.}
+\aprompt{Financial measures}{Some of the data need adjusting. First, replace stock prices with market capitalization. Then there is revenue: what exactly is this run rate? If it is irrelevant, remove it, or make a separate chart. I don't think the two belong in the same chart.}
+\aprompt{Linked selection}{When I use box selection, I also want it to select companies only and leave the years unchanged. Keep the unselected companies visible at a lower opacity. Otherwise there is no way to compare them.}
+\aprompt{Axis scale}{Add an option to the AI revenue run-rate chart so I can choose between a logarithmic vertical axis and the original scale.}
+\aprompt{Checking a reset}{When clearing a selection, remember to restore the normal opacity on every chart. In 2.2 in the screenshot, I clicked Select~$\times$ and the other charts reset, but 2.2 did not. The same issue occurs in other charts. Also, when I click 2.1(c), the other companies are dimmed so much that almost nothing is visible. Their opacity should match 2.1(d) beside it.}
+\end{promptlist}
+
+\subsection{Chapter 3. Training costs}
+\usefield{Work assisted}{Wong Yan Yuet supplied the chapter's overview and color specifications. Huang Shan used AI during site integration to shorten the text and apply the same color scheme across the views. Wong's own use of AI is undocumented.}
+\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family), for the coordinator's integration work.}
+\usefield{Prompt used}{}
+\begin{promptlist}
+\aprompt{Applying the design specification}{Next, please update Chapter 3 using the Chapter 3 overview and color update spec I just saved in the \texttt{proj} folder. The main changes are to shorten the text and make the use of color consistent.}
+\end{promptlist}
+
+\clearpage
+\subsection{Chapter 4. Evaluation, model sharing, talent and adoption}
+\usefield{Work assisted}{Wang Ling used AI to inspect and clean the source files, aggregate the data in Python and implement the initial linked HTML and JavaScript dashboard. It also helped prepare the English interface and a short explanation of the linked panels for the presentation.}
+\usefield{Tool and model}{OpenAI Codex. Wang's account identifies a GPT-6-based coding agent for some of this work.}
+\usefield{Prompts used}{Wang supplied the following representative prompts from the development process.}
+\begin{promptlist}
+\aprompt{Data preparation}{The datasets for the fourth part of this folder need to be organized and cleaned.}
+\aprompt{Initial linked dashboard}{Create an HTML dashboard displaying four linked data groups on one page: proprietary share of Arena evaluations beside quarterly new Hugging Face repositories; weekly model exposure and battle counts from the 140k battle log; monthly national talent netflow with same-month country comparison; and U.S. business AI adoption with error margins and model-release markers. Global date brushing should update all four panels while model and country selectors remain scoped to their respective panels.}
+\aprompt{Interface refinement}{(1) Identify Arena as the source of the evaluation share data. (2) Change the dashboard to English. (3) Fit the layout on one screen without scrolling and have it adapt to the screen size. (4) Simplify the layout and remove unnecessary text. (5) Keep the interface clean and tidy and make the controls clear.}
+\aprompt{Presentation}{Give me a presentation script. There are four panels in total. Develop the material above into a script that I can deliver in about 90 seconds and include an explanation of how the panels interact.}
+\end{promptlist}
+
+\subsection{Chapter 5. Synthesis}
+\usefield{Work assisted}{Huang Shan used AI to revise the cross-chapter synthesis dashboard. It helped simplify the arrangement of the findings and update the navigation between the embedded and full-screen views.}
+\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family).}
+\usefield{Prompts used}{The coordinator asked to remove the organization table, consolidate the Insight panel, remove the redundant view selectors and Clear control, and return from full screen to the embedded panel. This is a summary of the requests whose full wording was not retained.}
+
+\section{Preparing the report}
+\usefield{Work assisted}{The coordinator used Codex for an initial submission draft and subsequent edits to the English text. Google Antigravity helped check reported values against the bundled data and correct figure and page layout. For the Chapter 2 revision, Codex helped organize the argument, check calculations against the demo, and edit the English analysis. It also helped restructure the manuscript around the five research questions, polish the English across chapters, translate selected prompts and prepare both reports in \LaTeX.}
+\usefield{Tools and models}{OpenAI Codex (GPT-6/Codex family) and Google Antigravity (Gemini, version unspecified).}
+\usefield{Prompt used}{}
+\begin{promptlist}
+\aprompt{Reviewing the draft in Antigravity}{Please read through the entire \texttt{proj} folder, check the submission materials in \texttt{report}, and revise the content and formatting wherever they need improvement.}
+\end{promptlist}
+\end{document}
