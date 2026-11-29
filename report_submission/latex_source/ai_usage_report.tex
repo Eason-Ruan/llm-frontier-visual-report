@@ -66,11 +66,12 @@
 \end{promptlist}
 
 \subsection{Chapter 3. Training costs}
-\usefield{Work assisted}{Wong Yan Yuet supplied the chapter's overview and color specifications. Huang Shan used AI during site integration to shorten the text and apply the same color scheme across the views. Wong's own use of AI is undocumented.}
-\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family), for the coordinator's integration work.}
-\usefield{Prompt used}{}
+\usefield{Wong Yan Yuet --- work assisted}{Wong used Google Gemini to generate and debug the Chapter 3 Apache ECharts code, and refine the dashboard layout, styling, and wording. Wong verified all visual and interactive updates locally in the browser and checked the underlying cost and funding figures against the bundled datasets.}
+\usefield{Tool and model}{Google Gemini.}
+\usefield{Prompts used}{Representative prompts from the development stage.}
 \begin{promptlist}
-\aprompt{Applying the design specification}{Next, please update Chapter 3 using the Chapter 3 overview and color update spec I just saved in the \texttt{proj} folder. The main changes are to shorten the text and make the use of color consistent.}
+\aprompt{ECharts debugging and styling}{This is the latest code, got the attached error message when running, can you please help to check? \textit{[Attached \texttt{chapter3-charts.js} to debug syntax issues and refine chart alignment and styling.]}}
+\aprompt{UI and copy refinement}{For the title ``CHAPTER 3 Section 3: The Cost Cliff \& Academic Exit'' I also want to remove ``Section 3:'', please help to fix.}
 \end{promptlist}
 
 \clearpage
