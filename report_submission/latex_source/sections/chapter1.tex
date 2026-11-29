@@ -7,27 +7,25 @@ A group of models can lose places in the top fifty and still supply the highest-
 
 The overall leaderboard records 243 snapshots between 8 May 2023 and 11 September 2026. For each of the 41 months, we take the last available snapshot and retain entries with source rank at most 10 or 50. This preserves ties at the boundary. Each entry is a model version, so an organization can occupy several seats. The share with open weights is the number of such entries divided by the number actually selected. Restricted-use and non-commercial releases count as open-weight when their weights are available. The dashboard can distinguish Apache/MIT releases within this group and keeps unverified licenses separate~\cite{arena}.
 
-The blank cells in the dashboard's rank view expose a problem with the proposed 2023 baseline (Figure~\ref{fig:ch1-dashboard}). In May, only 13 models appeared in the final snapshot, 12 of them open-weight. The remaining places in a nominal Top 50 were empty, and early snapshots had limited coverage of proprietary models. February 2024 was the first month with a full Top 50. Open-weight models then held 40 of the 50 seats (80\%). By September 2026 they held nine (18\%), a decline of 62 percentage points. The monthly composition view in Figure~\ref{fig:ch1-ranks}a also reveals a reversal that an endpoint comparison would miss. Between April and October 2025 the open-weight count rose from 13 to 22 before falling again.
+The blank cells in the dashboard's rank view expose a problem with the proposed 2023 baseline (Figure~\ref{fig:ch1-dashboard}). In May, only 13 models appeared in the final snapshot, 12 of them open-weight. The remaining places in a nominal Top~50 were empty, and early snapshots had limited coverage of proprietary models. February 2024 was the first month with a full Top~50. Open-weight models then held 40 of the 50 seats (80\%). By September 2026 they held nine (18\%), a decline of 62 percentage points. The monthly composition view in Figure~\ref{fig:ch1-ranks}A also reveals a reversal that an endpoint comparison would miss. Between April and October 2025 the open-weight count rose from 13 to 22 before falling again.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch1-ranks.pdf}
-\caption{Monthly snapshots of Arena's overall text leaderboard, starting with the first full Top 50. The upper panel shows seat shares. The lower panel shows the difference between the two groups' best source ranks in the full snapshot. Positive values mean the highest-ranked closed-weight model placed ahead.}
+\caption{Monthly snapshots of Arena's overall text leaderboard, starting with the first full Top~50. Panel~A shows seat shares; Panel~B shows the difference between the two groups' best source ranks in the full snapshot (positive values mean the highest-ranked closed-weight model placed ahead).}
 \label{fig:ch1-ranks}
 \end{figure}
-
-
 
 \clearpage
 \subsection{The frontier and the rest of the leaderboard}
 
-A smaller share can coexist with first place. To distinguish breadth from leadership, the frontier view subtracts the best closed-weight rank from the best open-weight rank (Figure~\ref{fig:ch1-ranks}b). In January and February 2025, DeepSeek R1 placed first and the best closed-weight model second, giving a gap of $-1$ in both months. Over those same two snapshots, the number of open-weight entries in the Top 50 fell from 22 to 16. By September 2026 the gap had reached $+16$: the best open-weight entry ranked 17th. That number measures positions on an ordered list. It does not quantify a difference in model performance.
+A smaller share can coexist with first place. To distinguish breadth from leadership, the frontier view subtracts the best closed-weight rank from the best open-weight rank (Figure~\ref{fig:ch1-ranks}B). In January and February 2025, DeepSeek R1 placed first and the best closed-weight model second, giving a gap of $-1$ in both months. Over those same two snapshots, the number of open-weight entries in the Top~50 fell from 22 to 16. By September 2026 the gap had reached $+16$: the best open-weight entry ranked 17th. That number measures positions on an ordered list. It does not quantify a difference in model performance.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch1-dashboard.jpg}
-\caption{The delivered dashboard with the overall Top 50 selected. Each column is a month and each colored cell a model. The empty lower-left region exposes the small early rosters. At the far right, the first green cell appears at rank 17.}
+\caption{Delivered Chapter~1 dashboard with the overall Top~50 selected. Each column is a month and each colored cell is a model; the empty lower-left region exposes small early rosters, and the first green cell at the far right appears at rank~17.}
 \label{fig:ch1-dashboard}
 \end{figure}
 
-The dashboard lets readers locate those nine remaining entries. Selecting September 2026 and switching the Top 50 from overall composition to three rank bands shows zero open-weight entries in ranks 1--10, four in 11--30 and five in 31--50. Returning to the ranked tiles and inspecting the month detail identifies the ten proprietary entries as seven Anthropic releases, two Google releases and one Meta release. The overall Top 10 contained no open-weight model from March through September 2026. Switching the category to coding, however, brings up Kimi K3 Max at rank 10 in the September snapshot. The shift is clearest at the very top of the overall leaderboard. The remaining open-weight seats and the task-specific exception both matter when asking what distinguishes the organizations behind these models.
+The dashboard lets readers locate those nine remaining entries. Selecting September 2026 and switching the Top~50 from overall composition to three rank bands shows zero open-weight entries in ranks 1--10, four in 11--30 and five in 31--50. Returning to the ranked tiles and inspecting the month detail identifies the ten proprietary entries as seven Anthropic releases, two Google releases and one Meta release. The overall Top~10 contained no open-weight model from March through September 2026. Switching the category to coding, however, brings up Kimi K3 Max at rank~10 in the September snapshot. The shift is clearest at the very top of the overall leaderboard. The remaining open-weight seats and the task-specific exception both matter when asking what distinguishes the organizations behind these models.

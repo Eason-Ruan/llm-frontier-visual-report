@@ -5,18 +5,18 @@ The financial comparison leaves a more specific question. How large is the cost 
 
 \subsection{A single run as a benchmark}
 
-The cost panel places each model at its publication date and estimated pre-training compute cost in 2023 US dollars. Among the 288 records from 2023--2026 at or above \$0.8 million, 29 have a cost estimate in the Epoch source. For the other 259, the dashboard multiplies training compute by \$\(4\times10^{-18}\) per floating-point operation (FLOP). A logarithmic axis keeps million-dollar and hundred-million-dollar runs visible together. Color identifies the sector assigned from the organization name and marker shape distinguishes open and closed weights. A linear fit to log cost against time gives a factor of 1.83 per year for this selected sample~\cite{epoch}.
+The cost panel places each model at its publication date and estimated pre-training compute cost in 2023 U.S.\ dollars. Among the 288 records from 2023--2026 at or above \$0.8 million, 29 have a cost estimate in the Epoch source. For the other 259, the dashboard multiplies training compute by \$\(4\times10^{-18}\) per floating-point operation (FLOP). A logarithmic axis keeps million-dollar and hundred-million-dollar runs visible together. Color identifies the sector assigned from the organization name and marker shape distinguishes open and closed weights. A linear fit to log cost against time gives a factor of 1.83 per year for this selected sample~\cite{epoch}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch3-costs.pdf}
-\caption{Model-level training cost and institutional funding on logarithmic scales. The print view includes all 288 cost observations, including one FLOP proxy above the dashboard's \$800 million axis limit. At right, the dashed line marks the estimated cost of one GPT-4.5 run (\$366 million). Asterisks denote illustrative academic budgets.}
+\caption{Model-level training cost and institutional funding on logarithmic scales. Panel~A plots all 288 cost observations, including one FLOP proxy above the dashboard's \$800 million axis limit; Panel~B scales institutional funding against one GPT-4.5 run (dashed line, \$366 million), with asterisks denoting illustrative academic budgets.}
 \label{fig:ch3-costs}
 \end{figure}
 
-Figure~\ref{fig:ch3-costs}a makes clear why both the cost and the access label matter. In 2025, the Epoch cost field gives \$218 million for Grok 3, \$366 million for GPT-4.5 and \$388 million for Grok 4, all closed-weight releases. Switching the dashboard's model filter to open weights still leaves expensive runs, including a \$156 million FLOP-based estimate for Llama Nemotron Ultra 253B. The selector updates the scatterplot and its fit. Readers can box-zoom around the 2025 releases and hover to identify each model. The proxies dominate the sample, so we use a model with a source cost estimate, GPT-4.5, as the reference for the funding comparison.
+Figure~\ref{fig:ch3-costs}A makes clear why both the cost and the access label matter. In 2025, the Epoch cost field gives \$218 million for Grok 3, \$366 million for GPT-4.5 and \$388 million for Grok 4, all closed-weight releases. Switching the dashboard's model filter to open weights still leaves expensive runs, including a \$156 million FLOP-based estimate for Llama Nemotron Ultra 253B. The selector updates the scatterplot and its fit. Readers can box-zoom around the 2025 releases and hover to identify each model. The proxies dominate the sample, so we use a model with a source cost estimate, GPT-4.5, as the reference for the funding comparison.
 
-Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}b). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
+Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}B). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
 
 \clearpage
 \subsection{Who produced notable models?}
@@ -26,7 +26,7 @@ The origin, compute and spending panels in Figure~\ref{fig:ch3-institutions} app
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch3-institutions.pdf}
-\caption{The three institutional views in the dashboard. Joint denotes industry--academia collaboration. The compute sample contains six academic and eleven industry cases selected for display. Lab spending is reported at the annual level and includes different expense categories across years.}
+\caption{Institutional participation across three dashboard views. Panel~A shows notable-model origins (Joint denotes industry--academia collaboration); Panel~B plots six academic and eleven industry training-compute cases; Panel~C reports annual lab spending, which includes different expense categories across years.}
 \label{fig:ch3-institutions}
 \end{figure}
 

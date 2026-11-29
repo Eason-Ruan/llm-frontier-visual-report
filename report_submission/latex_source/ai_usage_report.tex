@@ -22,7 +22,7 @@
 
 \section{Building the demo}
 \subsection{Shared website}
-\usefield{Work assisted}{Huang Shan used AI to integrate the chapter dashboards into a Python and HTML website, standardize the interface language and revise the opening narrative.}
+\usefield{Huang Shan --- work assisted}{Huang used AI to integrate the chapter dashboards into a Python and HTML website, standardize the interface language and revise the opening narrative.}
 \usefield{Tool and model}{OpenAI Codex, identified in the coordinator's record as belonging to the GPT-6/Codex family.}
 \usefield{Prompts used}{}
 \begin{promptlist}
@@ -30,33 +30,37 @@
 \aprompt{Opening narrative}{Please revise the wording of the 00 Preface slightly. Instead of introducing the research question, start from our motivation (the project objective in the proposal) and explain what the project will cover.}
 \end{promptlist}
 
-\usefield{Ruan Lixin --- work assisted}{Ruan used OpenAI Codex to turn the Figma design into the shared Storyboard and dashboard shell. It helped implement the shared navigation and preserve filters, selections, zoom and scroll position when switching between embedded and full-screen views. Codex also helped run browser and data checks for the refactor. The session records GPT-6.1 Sol subagents for implementation and verification.}
+\usefield{Ruan Lixin --- work assisted}{Ruan used AI to turn the Figma design into the shared Storyboard and dashboard shell, implement the shared navigation, preserve filters, selections, zoom and scroll position across embedded and full-screen views, and run browser and data checks.}
+\usefield{Tool and model}{OpenAI Codex (session records GPT-6.1 Sol subagents for implementation and verification).}
+\usefield{Prompt used}{}
 \begin{promptlist}
 \aprompt{Figma refactor (translated excerpt)}{Refactor the website to match our current Figma design using the existing unified technology stack. Check with me before changing it. Keep each chart's existing visual behavior and animation.}
 \end{promptlist}
 
 \clearpage
 \subsection{Chapter 1. Leaderboard changes}
-\usefield{Ruan Lixin --- work assisted}{Ruan used Codex to prototype the Arena charts in Python, diagnose incomplete license-label matching, and build and refine the D3/Canvas leaderboard explorer. Codex helped implement drag-to-compare for two months, link the Insight headings to chart views, and animate transitions between Top 50 and Top 10. Ruan reviewed the charts and refined the controls and animation behavior. Checks against the bundled Arena data and browser tests covered the results and interactions.}
-\usefield{Tool and model}{OpenAI Codex. The available Chapter 1 records do not identify the model version.}
+\usefield{Ruan Lixin --- work assisted}{Ruan used Codex to prototype the Arena charts in Python, diagnose incomplete license-label matching, and build and refine the D3/Canvas leaderboard explorer. Codex helped implement drag-to-compare for two months, link the Insight headings to chart views, and animate transitions between Top~50 and Top~10. Ruan reviewed the charts and refined the controls and animation behavior. Checks against the bundled Arena data and browser tests covered the results and interactions.}
+\usefield{Tool and model}{OpenAI Codex. The available Chapter~1 records do not identify the model version.}
 \usefield{Prompts used}{The following examples are translated from the original Chinese requests.}
 \begin{promptlist}
 \aprompt{License mapping}{The original license mapping covers only 53.2\% of the overall rows, and the terms open-weight and open-source are being used interchangeably. What is the problem here?}
 \aprompt{Month selection}{I got that wrong. A long press is unnecessary. Press and drag horizontally to start selecting a range of months.}
-\aprompt{Insight shortcuts}{Make the Insight headings clickable. Top 50 Composition should go straight to the Top 50 composition view, and Frontier Gap should go to the Top 10 rank-gap view.}
+\aprompt{Insight shortcuts}{Make the Insight headings clickable. Top~50 Composition should go straight to the Top~50 composition view, and Frontier Gap should go to the Top~10 rank-gap view.}
 \end{promptlist}
 
-\usefield{Huang Shan --- integration}{Huang used OpenAI Codex (GPT-6/Codex family) to change the Chapter 1 overview figure so readers could see the frontier rank gap directly.}
+\usefield{Huang Shan --- integration}{Huang used AI to change the Chapter~1 overview figure so readers could see the frontier rank gap directly.}
+\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family).}
+\usefield{Prompt used}{}
 \begin{promptlist}
-\aprompt{Figure choice}{In the Chapter 1 overview on the main report page, replace Figure 1.2 with the main frontier gap chart. Leave everything else as it is.}
+\aprompt{Figure choice}{In the Chapter~1 overview on the main report page, replace Figure 1.2 with the main frontier gap chart. Leave everything else as it is.}
 \end{promptlist}
 
 \subsection{Chapter 2. Companies and labs}
-\usefield{Work assisted}{Qi Yingying used AI to prototype the dashboard in Plotly and Dash, estimate monthly market capitalization from share prices and share counts, and separate company revenue from lab revenue run rates. During integration, Copilot helped revise the ECharts views, link company selections across charts and write tests for clearing a selection.}
+\usefield{Qi Yingying --- work assisted}{Qi used AI to prototype the dashboard in Plotly and Dash, estimate monthly market capitalization from share prices and share counts, and separate company revenue from lab revenue run rates. During integration, Copilot helped revise the ECharts views, link company selections across charts and write tests for clearing a selection.}
 \usefield{Tool and model}{GitHub Copilot in Visual Studio Code with automatic model selection. The recorded model was Copilot Fusion (\texttt{gpt-6-luna}).}
 \usefield{Prompts used}{}
 \begin{promptlist}
-\aprompt{Comparison across views}{The dashboard is too cluttered. I have no idea where to look. There is no clear focus, and it feels as if the data have just been piled together. Here are some examples. (1) We are studying 2023--2026. Do not show dates outside that range. (2) The charts do not interact. They need to interact with one another the way charts do in Tableau. (3) Our title refers to both big companies and labs, but the chart does not show this at all. We want to compare how the two groups have developed. (4) You have not followed the Chapter 2 feedback. It says that the chart types need changing, and none have changed. (5) The filters at the top have no effect on the charts below. (6) The same color represents different companies in different charts, which is confusing. The charts need to convey the theme together. If each one stands alone, there is no point in putting them together. Reread my previous requirements, think them through and generate the dashboard again.}
+\aprompt{Comparison across views}{The dashboard is too cluttered. I have no idea where to look. There is no clear focus, and it feels as if the data have just been piled together. Here are some examples. (1) We are studying 2023--2026. Do not show dates outside that range. (2) The charts do not interact. They need to interact with one another the way charts do in Tableau. (3) Our title refers to both big companies and labs, but the chart does not show this at all. We want to compare how the two groups have developed. (4) You have not followed the Chapter~2 feedback. It says that the chart types need changing, and none have changed. (5) The filters at the top have no effect on the charts below. (6) The same color represents different companies in different charts, which is confusing. The charts need to convey the theme together. If each one stands alone, there is no point in putting them together. Reread my previous requirements, think them through and generate the dashboard again.}
 \aprompt{Dashboard structure}{The current layout is poor. Adjust it to match the picture. (1) Put How to Use to the right of the title. (2) Make the filter panel narrower and taller. (3) Give Scale Change one column. (4) Put AI Lab Revenue Run Rate and Revenue Scale in the upper right. (5) Leave Academic Output as it is.}
 \aprompt{Financial measures}{Some of the data need adjusting. First, replace stock prices with market capitalization. Then there is revenue: what exactly is this run rate? If it is irrelevant, remove it, or make a separate chart. I don't think the two belong in the same chart.}
 \aprompt{Linked selection}{When I use box selection, I also want it to select companies only and leave the years unchanged. Keep the unselected companies visible at a lower opacity. Otherwise there is no way to compare them.}
@@ -65,7 +69,7 @@
 \end{promptlist}
 
 \subsection{Chapter 3. Training costs}
-\usefield{Wong Yan Yuet --- work assisted}{Wong used Google Gemini to generate and debug the Chapter 3 Apache ECharts code, and refine the dashboard layout, styling, and wording. Wong verified all visual and interactive updates locally in the browser and checked the underlying cost and funding figures against the bundled datasets.}
+\usefield{Wong Yan Yuet --- work assisted}{Wong used Google Gemini to generate and debug the Chapter~3 Apache ECharts code, and refine the dashboard layout, styling, and wording. Wong verified all visual and interactive updates locally in the browser and checked the underlying cost and funding figures against the bundled datasets.}
 \usefield{Tool and model}{Google Gemini.}
 \usefield{Prompts used}{Representative prompts from the development stage.}
 \begin{promptlist}
@@ -73,25 +77,27 @@
 \aprompt{UI and copy refinement}{For the title `CHAPTER 3 Section 3: The Cost Cliff \& Academic Exit' I also want to remove `Section 3:', please help to fix.}
 \end{promptlist}
 
-\usefield{Huang Shan --- integration}{Huang used OpenAI Codex (GPT-6/Codex family) during site integration to apply Wong's Chapter 3 overview and color specifications across the views.}
+\usefield{Huang Shan --- integration}{Huang used AI during site integration to apply Wong's Chapter~3 overview and color specifications across the views.}
+\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family).}
+\usefield{Prompt used}{}
 \begin{promptlist}
-\aprompt{Applying the design specification}{Next, please update Chapter 3 using the Chapter 3 overview and color update spec I just saved in the \texttt{proj} folder. The main changes are to shorten the text and make the use of color consistent.}
+\aprompt{Applying the design specification}{Next, please update Chapter~3 using the Chapter~3 overview and color update spec I just saved in the \texttt{proj} folder. The main changes are to shorten the text and make the use of color consistent.}
 \end{promptlist}
 
 \subsection{Chapter 4. Evaluation, model sharing, talent and adoption}
-\usefield{Work assisted}{Wang Ling used AI to inspect and clean the source files, aggregate the data in Python and implement the initial linked HTML and JavaScript dashboard. It also helped prepare the English interface and a short explanation of the linked panels for the presentation.}
+\usefield{Wang Ling --- work assisted}{Wang used AI to inspect and clean the source files, aggregate the data in Python and implement the initial linked HTML and JavaScript dashboard. It also helped prepare the English interface and a short explanation of the linked panels for the presentation.}
 \usefield{Tool and model}{OpenAI Codex. Wang's account identifies a GPT-6-based coding agent for some of this work.}
 \usefield{Prompts used}{Wang supplied the following representative prompts from the development process.}
 \begin{promptlist}
 \aprompt{Data preparation}{The datasets for the fourth part of this folder need to be organized and cleaned.}
-\aprompt{Initial linked dashboard}{Create an HTML dashboard displaying four linked data groups on one page: proprietary share of Arena evaluations beside quarterly new Hugging Face repositories; weekly model exposure and battle counts from the 140k battle log; monthly national talent netflow with same-month country comparison; and U.S. business AI adoption with error margins and model-release markers. Global date brushing should update all four panels while model and country selectors remain scoped to their respective panels.}
+\aprompt{Initial linked dashboard}{Create an HTML dashboard displaying four linked data groups on one page: proprietary share of Arena evaluations beside quarterly new Hugging Face repositories; weekly model exposure and battle counts from the 140k battle log; monthly national talent netflow with same-month country comparison; and U.S.\ business AI adoption with error margins and model-release markers. Global date brushing should update all four panels while model and country selectors remain scoped to their respective panels.}
 \aprompt{Interface refinement}{(1) Identify Arena as the source of the evaluation share data. (2) Change the dashboard to English. (3) Fit the layout on one screen without scrolling and have it adapt to the screen size. (4) Simplify the layout and remove unnecessary text. (5) Keep the interface clean and tidy and make the controls clear.}
 \aprompt{Presentation}{Give me a presentation script. There are four panels in total. Develop the material above into a script that I can deliver in about 90 seconds and include an explanation of how the panels interact.}
 \end{promptlist}
 
 \clearpage
 \subsection{Chapter 5. Synthesis}
-\usefield{Work assisted}{Huang Shan used AI to revise the cross-chapter synthesis dashboard. It helped simplify the arrangement of the findings and update the navigation between the embedded and full-screen views.}
+\usefield{Huang Shan --- work assisted}{Huang used AI to revise the cross-chapter synthesis dashboard. It helped simplify the arrangement of the findings and update the navigation between the embedded and full-screen views.}
 \usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family).}
 \usefield{Prompts used}{The coordinator asked to remove the organization table, consolidate the Insight panel, remove the redundant view selectors and Clear control, and return from full screen to the embedded panel. This is a summary of the requests whose full wording was not retained.}
 

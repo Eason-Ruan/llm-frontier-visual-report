@@ -5,37 +5,37 @@ Three organizations held all ten leading Arena positions in September 2026. Did 
 
 \subsection{Who gained value, and who earned the revenue?}
 
-A share price alone cannot reveal a company's equity value. In dashboard panel~2.1(a), we multiply the last available closing price in each month by the latest share count reported on or before that date~\cite{yahoo}. On 11 September 2026, for example, NVIDIA closed at \$218.29. With 24.147 billion shares, its estimated market capitalization was \$5.27 trillion, up from \$479 billion in January 2023. All five firms ended the 45-month series above their starting values (Figure~\ref{fig:ch2-listed}). Their combined capitalization rose from \$4.98 trillion to \$17.51 trillion.
+A share price alone cannot reveal a company's equity value. In dashboard Panel~2.1(a), we multiply the last available closing price in each month by the latest share count reported on or before that date~\cite{yahoo}. On 11 September 2026, for example, NVIDIA closed at \$218.29. With 24.147 billion shares, its estimated market capitalization was \$5.27 trillion, up from \$479 billion in January 2023. All five firms ended the 45-month series above their starting values (Figure~\ref{fig:ch2-listed}(a)). Their combined capitalization rose from \$4.98 trillion to \$17.51 trillion.
 
-Panel~2.1(b) asks whether sales also rose. We extract company-wide revenue from SEC 10-K filings, retain full fiscal periods of 350--380 days and use the latest filing for each annual figure. The horizontal axis gives the fiscal year-end~\cite{sec}. From FY2023 to FY2025, combined sales rose 38.0\%, from \$1.26 trillion to \$1.73 trillion. Amazon had the largest dollar gain, from \$574.8 billion to \$716.9 billion. NVIDIA grew fastest in relative terms, from \$27.0 billion to \$130.5 billion. These figures describe sales across all business lines. Financing and AI-specific sales would require separate data.
+Panel~2.1(b) asks whether sales also rose (Figure~\ref{fig:ch2-listed}(b)). We extract company-wide revenue from SEC 10-K filings, retain full fiscal periods of 350--380 days and use the latest filing for each annual figure. The horizontal axis gives the fiscal year-end~\cite{sec}. From FY2023 to FY2025, combined sales rose 38.0\%, from \$1.26 trillion to \$1.73 trillion. Amazon had the largest dollar gain, from \$574.8 billion to \$716.9 billion. NVIDIA grew fastest in relative terms, from \$27.0 billion to \$130.5 billion. These figures describe sales across all business lines. Financing and AI-specific sales would require separate data.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=.98\linewidth,height=.50\textheight,keepaspectratio]{figures/ch2_listed}
-  \caption{Equity value and fiscal-year sales for five listed firms, in dollars (top) and as shares of the observed cohort (bottom). Market observations end on 11 September 2026. Only Microsoft and NVIDIA have fiscal-year revenue records for 2026.}
-  \label{fig:ch2-listed}
+\centering
+\includegraphics[width=\linewidth,height=.50\textheight,keepaspectratio]{figures/ch2_listed.pdf}
+\caption{Equity value and fiscal-year sales for five listed firms. Panels~(a) and~(b) show market capitalization and fiscal-year revenue in U.S.\ dollars; Panels~(c) and~(d) show shares of the observed cohort. Market observations end on 11 September 2026, and only Microsoft and NVIDIA have fiscal-year revenue records for 2026.}
+\label{fig:ch2-listed}
 \end{figure}
 
 \clearpage
-The stacked bars separate growth in the cohort's total from changes in its composition. Panel~2.1(c) divides each firm's last observed capitalization in a calendar year by the sum of those observations. Panel~2.1(d) applies the same calculation to the available fiscal-year revenues. NVIDIA passed Microsoft in valuation share in 2024. In 2025 it held 28.3\% of equity value and 7.5\% of sales. Amazon led sales at 41.4\% on a valuation share of 15.4\%. Neither firm supplied a model in Arena's September 2026 top ten. Alphabet recovered its valuation share after a dip in 2024, while Meta's share of sales grew despite a fall in its share of equity value (Table~\ref{tab:ch2-shares}). Only Microsoft and NVIDIA contribute to the 2026 sales bar (60.6\% and 39.4\%), so five-firm revenue comparisons end in 2025.
+The stacked bars separate growth in the cohort's total from changes in its composition. Panel~2.1(c) divides each firm's last observed capitalization in a calendar year by the sum of those observations, and Panel~2.1(d) applies the same calculation to the available fiscal-year revenues (Figure~\ref{fig:ch2-listed}(c)--(d)). NVIDIA passed Microsoft in valuation share in 2024. In 2025 it held 28.3\% of equity value and 7.5\% of sales. Amazon led sales at 41.4\% on a valuation share of 15.4\%. Neither firm supplied a model in Arena's September 2026 top ten. Alphabet recovered its valuation share after a dip in 2024, while Meta's share of sales grew despite a fall in its share of equity value (Table~\ref{tab:ch2-shares}). Only Microsoft and NVIDIA contribute to the 2026 sales bar (60.6\% and 39.4\%), so five-firm revenue comparisons end in 2025.
 
 \begin{table}[H]
-  \centering
-  \caption{Shares of the listed-company sample (\%). Capitalization uses the last observation of each year. The revenue columns show the endpoints with five-firm coverage.}
-  \label{tab:ch2-shares}
-  \begin{tabular}{lrrrrrr}
-    \toprule
-    & \multicolumn{4}{c}{Market capitalization} & \multicolumn{2}{c}{Fiscal-year revenue} \\
-    \cmidrule(lr){2-5}\cmidrule(lr){6-7}
-    Company & 2023 & 2024 & 2025 & Sep 2026 & 2023 & 2025 \\
-    \midrule
-    NVIDIA    & 14.9 & 26.3 & 28.3 & 30.1 &  2.1 &  7.5 \\
-    Microsoft & 33.5 & 24.8 & 22.3 & 21.0 & 16.9 & 16.3 \\
-    Alphabet  & 21.3 & 18.5 & 23.6 & 23.6 & 24.5 & 23.2 \\
-    Amazon    & 19.2 & 18.5 & 15.4 & 15.8 & 45.8 & 41.4 \\
-    Meta      & 11.0 & 11.8 & 10.4 &  9.4 & 10.7 & 11.6 \\
-    \bottomrule
-  \end{tabular}
+\centering\small
+\caption{Shares of the listed-company sample (\%). Capitalization uses the last observation of each year; revenue columns show the endpoints with five-firm coverage.}
+\label{tab:ch2-shares}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{4}{c}{Market capitalization} & \multicolumn{2}{c}{Fiscal-year revenue} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Company & 2023 & 2024 & 2025 & Sep 2026 & 2023 & 2025 \\
+\midrule
+NVIDIA    & 14.9 & 26.3 & 28.3 & 30.1 &  2.1 &  7.5 \\
+Microsoft & 33.5 & 24.8 & 22.3 & 21.0 & 16.9 & 16.3 \\
+Alphabet  & 21.3 & 18.5 & 23.6 & 23.6 & 24.5 & 23.2 \\
+Amazon    & 19.2 & 18.5 & 15.4 & 15.8 & 45.8 & 41.4 \\
+Meta      & 11.0 & 11.8 & 10.4 &  9.4 & 10.7 & 11.6 \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \subsection{Which lab grew fastest?}
@@ -43,10 +43,10 @@ The stacked bars separate growth in the cohort's total from changes in its compo
 For the five private labs, the Stanford AI Index supplies 34 dated revenue run rates~\cite{aiindex}. A run rate expresses the sales pace reported at a particular date as an annual amount. Panel~2.2 marks the irregular reporting dates with dots and joins successive observations. The linear scale shows the dollar gains. From 31 December 2024 to 31 December 2025, OpenAI rose from \$5.5 billion to \$21.4 billion, gaining \$15.9 billion. Anthropic rose from \$1.0 billion to \$9.0 billion, gaining \$8.0 billion.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=.97\linewidth,height=.30\textheight,keepaspectratio]{figures/ch2_labs}
-  \caption{The same 2023--2025 lab run rates on linear and base-10 logarithmic axes. Equal vertical distances indicate equal dollar changes on the left and equal growth factors on the right.}
-  \label{fig:ch2-labs}
+\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{figures/ch2_labs.pdf}
+\caption{Private-lab revenue run rates (2023--2025) on linear (left) and base-10 logarithmic (right) axes. Equal vertical distances indicate equal dollar changes on the left and equal growth factors on the right.}
+\label{fig:ch2-labs}
 \end{figure}
 
 Switching to the logarithmic axis reveals a different ordering (Figure~\ref{fig:ch2-labs}). Anthropic grew ninefold, compared with OpenAI's 3.9-fold increase. Over this single year their absolute gap widened from \$4.5 billion to \$12.4 billion, while the ratio of OpenAI's run rate to Anthropic's fell from 5.5 to 2.4. The log view also separates smaller observations that sit close to the baseline on the linear scale. For example, xAI rose from \$0.100 billion in November 2024 to \$0.428 billion in June 2025. Only OpenAI and Anthropic reported at both December endpoints, which limits the same-period growth comparison to those two labs.
@@ -54,22 +54,22 @@ Switching to the logarithmic axis reveals a different ordering (Figure~\ref{fig:
 \clearpage
 \subsection{How large were the labs alongside the listed companies?}
 
-Rapid percentage growth leaves open the question of scale. Panel~2.3 takes each firm's latest fiscal year ending by the selected maximum year and each lab's latest run-rate observation by that cutoff. This selection can retain records from before the lower year bound. We express the SEC totals in billions of US dollars, the unit already used by the AI Index. In the area display, the width of each group is proportional to its combined amount, and each organization's height is proportional to its fraction within that group. Tile area consequently measures dollars on a common scale. Hovering identifies the fiscal year or report date.
+Rapid percentage growth leaves open the question of scale. Panel~2.3 takes each firm's latest fiscal year ending by the selected maximum year and each lab's latest run-rate observation by that cutoff. This selection can retain records from before the lower year bound. We express the SEC totals in billions of U.S.\ dollars, the unit already used by the AI Index. In the area display, the width of each group is proportional to its combined amount, and each organization's height is proportional to its fraction within that group. Tile area consequently measures dollars on a common scale. Hovering identifies the fiscal year or report date.
 
 With the cutoff set to 2025, the listed firms reported \$1,732.9 billion in fiscal-year sales. The latest annualized pace across the five labs summed to \$31.0 billion, approximately one fifty-sixth of that figure. OpenAI and Anthropic accounted for \$30.4 billion of the lab total. The narrow lab column in Figure~\ref{fig:ch2-comparison} thus coexists with the rapid growth visible in Figure~\ref{fig:ch2-labs}. Its width provides an order-of-magnitude comparison. The firms report sales across many businesses over a fiscal year, while labs report annualized sales pace at different dates. Market shares require a common product market and period.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=.485\linewidth]{figures/ch2_tiles}\hfill
-  \includegraphics[width=.485\linewidth]{figures/ch2_publications}
-  \caption{The left panel compares the latest financial observations through 2025. The right panel shows annual AI publication counts with Alphabet selected and peers retained in grey. The dashed segments lead to incomplete 2025 observations.}
-  \label{fig:ch2-comparison}
+\centering
+\includegraphics[width=.485\linewidth]{figures/ch2_tiles.pdf}\hfill
+\includegraphics[width=.485\linewidth]{figures/ch2_publications.pdf}
+\caption{Revenue scale comparison and AI publication counts. The left panel compares the latest financial observations through 2025; the right panel shows annual AI publication counts with Alphabet selected and peers retained in grey (dashed segments lead to incomplete 2025 observations).}
+\label{fig:ch2-comparison}
 \end{figure}
 
 \subsection{Did commercial growth coincide with more published research?}
 
 Panel~2.4 follows annual AI publication counts from the Emerging Technology Observatory~\cite{eto}. We match six institutions to their dashboard names, including Google to Alphabet, and retain the source's completeness flag. Solid segments connect the two complete years, 2023 and 2024. The dashed segment and hollow endpoint indicate partial indexing in 2025. We compare financial and publication records across the two complete years.
 
-Set the global year filter to 2023--2025 and click Alphabet's publication point to highlight the firm across the chapter. Its fiscal-year sales rose from \$307.4 billion to \$350.0 billion (13.9\%), while its recorded AI publications fell from 951 to 629 (33.9\%). Clicking Meta replaces the selection. Its sales grew 21.9\%, while recorded papers fell from 439 to 326 (25.7\%). Keeping unselected organizations in grey preserves the comparison. Hiding them leaves both share denominators in panel~2.1 fixed. Clearing the selection restores the prior groups and organizations while retaining the years.
+Set the global year filter to 2023--2025 and click Alphabet's publication point to highlight the firm across the chapter. Its fiscal-year sales rose from \$307.4 billion to \$350.0 billion (13.9\%), while its recorded AI publications fell from 951 to 629 (33.9\%). Clicking Meta replaces the selection. Its sales grew 21.9\%, while recorded papers fell from 439 to 326 (25.7\%). Keeping unselected organizations in grey preserves the comparison. Hiding them leaves both share denominators in Panel~2.1 fixed. Clearing the selection restores the prior groups and organizations while retaining the years.
 
 Alibaba's paper count also fell, from 727 to 453, although the financial sample has no corresponding sales series. Among the private labs, OpenAI fell from 22 to 13 papers, Anthropic rose from one to six, and Mistral remained at four. For the two firms with matched records, sales growth coincided with fewer indexed papers. Counts capture publicly visible output. Research quality, internal work and publication decisions remain unobserved. The next section examines the cost of training a frontier model.

@@ -1,51 +1,60 @@
-\clearpage
 \section*{Individual contributions}
 \addcontentsline{toc}{section}{Individual contributions}
 
 \subsection*{Ruan Lixin (3036838453)}
 \addcontentsline{toc}{subsection}{Ruan Lixin}
-I developed the Chapter 1 leaderboard explorer and redesigned the shared website. During the proposal stage, I prototyped the leaderboard view and checked how 40 distinct license strings mapped to our four categories. I made the license rule visible in the interface so readers could compare the count of all models with released weights against the narrower count under Apache or MIT licenses.
+\paragraph{Topic development and data preparation.}
+I developed the Chapter~1 leaderboard explorer and redesigned the shared website. During the proposal stage, I prototyped the leaderboard view and checked how 40 distinct license strings mapped to our four categories. I made the license rule visible in the interface so readers could compare the count of all models with released weights against the narrower count under Apache or MIT licenses.
 
+\paragraph{Dashboard development and findings.}
 In the explorer (Section~\ref{sec:arena-ranks}, Figures~\ref{fig:ch1-ranks}--\ref{fig:ch1-dashboard}), I represented each model by a block at its recorded rank. Readers can move between monthly snapshots, change the rank cutoff, inspect a model's license and compare the highest-ranked open-weight and proprietary models. I kept empty places visible in the early, smaller pools. The resulting view shows both the longer decline in open-weight representation and the brief return of DeepSeek R1 to first place in early 2025.
 
+\paragraph{Website architecture and verification.}
 I also redesigned the common navigation and chapter layouts. A reader can expand a dashboard, inspect a selection in full screen and return to the story with that selection intact. I checked this behavior across screen sizes and documented the results for the team.
 
 \subsection*{Huang Shan (3036807507)}
 \addcontentsline{toc}{subsection}{Huang Shan}
-I coordinated the proposal, developed the Chapter 5 synthesis and assembled the first version of the shared website. I organized the initial source inspection and worked with the chapter owners to turn their feasibility checks into a five-chapter proposal. As the comparison took shape, we narrowed the final question to which observations could be connected for a particular organization.
+\paragraph{Coordination and proposal design.}
+I coordinated the proposal, developed the Chapter~5 synthesis and assembled the first version of the shared website. I organized the initial source inspection and worked with the chapter owners to turn their feasibility checks into a five-chapter proposal. As the comparison took shape, we narrowed the final question to which observations could be connected for a particular organization.
 
-I built two complementary views for Chapter 5 (Section~\ref{sec:synthesis}, Table~\ref{tab:ch5cases} and Figure~\ref{fig:ch5linked}). The first summarizes the change in the leaderboard. In the second, selecting an organization brings together its rank history, estimated training costs, recorded vote share and, where available, a public share-price series. I kept missing financial series visible as gaps so a reader selecting a private lab could see the limits of the comparison.
+\paragraph{Dashboard development and findings.}
+I built two complementary views for Chapter~5 (Section~\ref{sec:synthesis}, Table~\ref{tab:ch5cases} and Figure~\ref{fig:ch5linked}). The first summarizes the change in the leaderboard. In the second, selecting an organization brings together its rank history, estimated training costs, recorded vote share and, where available, a public share-price series. I kept missing financial series visible as gaps so a reader selecting a private lab could see the limits of the comparison.
 
+\paragraph{Integration and report assembly.}
 During integration, I reviewed and merged chapter updates, tested them in the combined site and worked with Ruan Lixin on the transition to the redesigned website. I prepared the bilingual demonstration script and coordinated the final report, work package and group AI usage disclosure.
 
 \clearpage
 \subsection*{Qi Yingying (3036791019)}
 \addcontentsline{toc}{subsection}{Qi Yingying}
-\textbf{Topic development and data preparation.}
+\paragraph{Topic development and data preparation.}
 I helped frame the comparison between listed companies and independent AI labs and assessed which sources could support it. The stock-price file lacked share counts, so I assembled historical shares outstanding and matched them to closing prices to obtain 225 monthly market-capitalization observations across five issuers. I extracted annual revenue from SEC filings, retained the observation dates of the labs' reported revenue run rates and reconciled organization names with the publication data. I also documented why the business adoption survey could not identify which lab supplied a company's AI tools.
 
-\textbf{Dashboard development and review.}
-I designed and implemented the full Chapter 2 dashboard (Section~\ref{sec:commercial-scale}, Table~\ref{tab:ch2-shares} and Figures~\ref{fig:ch2-listed}--\ref{fig:ch2-comparison}; Figure~\ref{fig:contrib-ch2-dashboard}). I linked the organization and year filters, added the linear and logarithmic axes for lab revenue and tested whether clearing a chart selection restored the previous set of companies. I checked that hiding peers preserved the original denominator in each share chart. Switching axes showed that Anthropic grew faster proportionally over 2025 while OpenAI added more annualized revenue. Matching the financial and publication views showed that Alphabet and Meta each recorded higher sales but fewer indexed AI papers from 2023 to 2024. I also reviewed the other chapter dashboards, shared feedback on their charts and interactions, and integrated my revisions into the group website through GitHub pull requests.
+\paragraph{Dashboard development and findings.}
+I designed and implemented the full Chapter~2 dashboard (Section~\ref{sec:commercial-scale}, Table~\ref{tab:ch2-shares} and Figures~\ref{fig:ch2-listed}--\ref{fig:ch2-comparison}; Figure~\ref{fig:contrib-ch2-dashboard}). I linked the organization and year filters, added the linear and logarithmic axes for lab revenue and tested whether clearing a chart selection restored the previous set of companies. I checked that hiding peers preserved the original denominator in each share chart. Switching axes showed that Anthropic grew faster proportionally over 2025 while OpenAI added more annualized revenue. Matching the financial and publication views showed that Alphabet and Meta each recorded higher sales but fewer indexed AI papers from 2023 to 2024. I also reviewed the other chapter dashboards, shared feedback on their charts and interactions, and integrated my revisions into the group website through GitHub pull requests.
 
-\textbf{Writing and verification.}
-I contributed to writing and reviewing the proposal, the final report and the AI usage report. For the proposal, I identified which financial comparisons our sources could support and where coverage was incomplete. For the final report, I organized the Chapter 2 findings around the difference between valuation and sales, then checked the numerical examples and figure captions against the dashboard. For the AI usage report, I selected development prompts from my Copilot sessions and reviewed their English translations for accuracy.
+\paragraph{Writing and verification.}
+I contributed to writing and reviewing the proposal, the final report and the AI usage report. For the proposal, I identified which financial comparisons our sources could support and where coverage was incomplete. For the final report, I organized the Chapter~2 findings around the difference between valuation and sales, then checked the numerical examples and figure captions against the dashboard. For the AI usage report, I selected development prompts from my Copilot sessions and reviewed their English translations for accuracy.
 
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\linewidth]{figures/ch2_dashboard}
-  \caption{Qi Yingying's Chapter 2 dashboard. The global filters and all four analytical panels are visible together.}
-  \label{fig:contrib-ch2-dashboard}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ch2_dashboard.png}
+\caption{Delivered Chapter~2 dashboard (Qi Yingying). The global filters and all four analytical panels are visible together.}
+\label{fig:contrib-ch2-dashboard}
 \end{figure}
 
 \clearpage
 \subsection*{Wong Yan Yuet (3036656879)}
 \addcontentsline{toc}{subsection}{Wong Yan Yuet}
-I developed Chapter 3 on training costs and academic participation. During the proposal stage, I inspected Epoch AI's model data, collected funding benchmarks and checked which models had a published cost estimate. Where that estimate was missing, I used reported training compute to construct a proxy and documented the conversion.
+\paragraph{Topic development and data preparation.}
+I developed Chapter~3 on training costs and academic participation. During the proposal stage, I inspected Epoch AI's model data, collected funding benchmarks and checked which models had a published cost estimate. Where that estimate was missing, I used reported training compute to construct a proxy and documented the conversion.
 
+\paragraph{Dashboard development and findings.}
 I built five views connecting model training costs, institutional funding, the sector of origin of notable models, training compute and lab spending (Section~\ref{sec:training-cost}, Figures~\ref{fig:ch3-costs}--\ref{fig:ch3-institutions}). The training-cost plot uses a logarithmic scale so smaller runs remain visible beside frontier models. I chose the estimated cost of a single GPT-4.5 training run as a reference for the funding chart and distinguished total institutional funding from the amount available for one run. I also standardized the industry and academia colors across the overview and dashboard, and added a reset control so readers could repeat comparisons after filtering or zooming.
 
 \subsection*{Wang Ling (3036839055)}
 \addcontentsline{toc}{subsection}{Wang Ling}
-I prepared the Chapter 4 datasets and built its initial standalone dashboard. I checked the time coverage and denominators for Arena evaluations and battles, Hugging Face repository counts, national talent flows and the U.S. Census business adoption survey. For Arena, I compared changes across the full roster with a fixed cohort of 61 models to examine how much roster turnover affected the trend.
+\paragraph{Topic development and data preparation.}
+I prepared the Chapter~4 datasets and built its initial standalone dashboard. I checked the time coverage and denominators for Arena evaluations and battles, Hugging Face repository counts, national talent flows and the U.S.\ Census business adoption survey. For Arena, I compared changes across the full roster with a fixed cohort of 61 models to examine how much roster turnover affected the trend.
 
+\paragraph{Dashboard development and findings.}
 I designed four panels with a common date selection (Section~\ref{sec:ecosystem}, Figures~\ref{fig:ch4supply}--\ref{fig:ch4context}). A reader can narrow the period or pin a date across the views, while the model selector applies to battle exposure and the country selector applies to talent flows. I included an option to display the adoption survey's 90\% confidence intervals. Comparing the first panel's two series showed that proprietary models gained recorded evaluation share during 2024--2025 while the quarterly number of new Hugging Face repositories also increased. The independent scales and labels preserve the different populations behind those observations.
