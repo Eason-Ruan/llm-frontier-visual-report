@@ -30,10 +30,23 @@
 \aprompt{Opening narrative}{Please revise the wording of the 00 Preface slightly. Instead of introducing the research question, start from our motivation (the project objective in the proposal) and explain what the project will cover.}
 \end{promptlist}
 
+\usefield{Ruan Lixin --- work assisted}{Ruan used OpenAI Codex to turn the Figma design into the shared Storyboard and dashboard shell. It helped implement the shared navigation and preserve filters, selections, zoom and scroll position when switching between embedded and full-screen views. Codex also helped run browser and data checks for the refactor. The session records GPT-6.1 Sol subagents for implementation and verification.}
+\begin{promptlist}
+\aprompt{Figma refactor (translated excerpt)}{Refactor the website to match our current Figma design using the existing unified technology stack. Check with me before changing it. Keep each chart's existing visual behavior and animation.}
+\end{promptlist}
+
+\clearpage
 \subsection{Chapter 1. Leaderboard changes}
-\usefield{Work assisted}{During integration, Huang Shan asked Codex to change the overview figure so that readers could see the frontier rank gap directly. Ruan Lixin developed the chapter dashboard and led the shared website redesign. Ruan's own use of AI is undocumented.}
-\usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family), for the coordinator's integration work.}
-\usefield{Prompt used}{}
+\usefield{Ruan Lixin --- work assisted}{Ruan used Codex to prototype the Arena charts in Python, diagnose incomplete license-label matching, and build and refine the D3/Canvas leaderboard explorer. Codex helped implement drag-to-compare for two months, link the Insight headings to chart views, and animate transitions between Top 50 and Top 10. Ruan reviewed the charts and refined the controls and animation behavior. Checks against the bundled Arena data and browser tests covered the results and interactions.}
+\usefield{Tool and model}{OpenAI Codex. The available Chapter 1 records do not identify the model version.}
+\usefield{Prompts used}{The following examples are translated from the original Chinese requests.}
+\begin{promptlist}
+\aprompt{License mapping}{The original license mapping covers only 53.2\% of the overall rows, and the terms open-weight and open-source are being used interchangeably. What is the problem here?}
+\aprompt{Month selection}{I got that wrong. A long press is unnecessary. Press and drag horizontally to start selecting a range of months.}
+\aprompt{Insight shortcuts}{Make the Insight headings clickable. Top 50 Composition should go straight to the Top 50 composition view, and Frontier Gap should go to the Top 10 rank-gap view.}
+\end{promptlist}
+
+\usefield{Huang Shan --- integration}{Huang used OpenAI Codex (GPT-6/Codex family) to change the Chapter 1 overview figure so readers could see the frontier rank gap directly.}
 \begin{promptlist}
 \aprompt{Figure choice}{In the Chapter 1 overview on the main report page, replace Figure 1.2 with the main frontier gap chart. Leave everything else as it is.}
 \end{promptlist}
