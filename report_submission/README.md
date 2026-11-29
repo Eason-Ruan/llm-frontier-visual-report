@@ -10,7 +10,7 @@
 report_submission/
 ├── README.md                              # 本说明文档
 ├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（17 页：Part I 13 页 + References 1 页 + Part II 3 页）
-├── COMP7507_Group3_AI_Usage_Report.pdf    # AI 使用披露报告 PDF（3 页）
+├── COMP7507_Group3_AI_Usage_Report.pdf    # AI 使用披露报告 PDF（4 页）
 ├── COMP7507_Group3_LaTeX_Source.zip       # 可直接上传 Overleaf 编译的干净 LaTeX 源码压缩包
 └── latex_source/                          # 展开的可编辑 LaTeX 源码（支持 GitHub PR 逐行协作）
     ├── final_report.tex                   # 最终报告主文件（含封面信息、Abstract、Introduction 与 3 条 Highlights）
@@ -25,7 +25,7 @@ report_submission/
 
 | 成员 | 学号 | Final Report（Part I & Part II） | AI Usage Report |
 | --- | --- | --- | --- |
-| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线/交互说明与 Part II 已入稿（可按需补充个人图） | ⏳ 待在 `latex_source/ai_usage_report.tex` §2.2 补充个人 AI 工具与提示词（如未使用可注明） |
+| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线/交互说明与 Part II 已入稿（可按需补充个人图） | ✅ 已补充 §2.1 全站重构与 §2.2 Ch1 的 Codex 使用说明及代表性提示词 |
 | **Qi Yingying** | 3036791019 | ✅ 已通过 PR #12 完成 Ch2 全文、矢量图及 Part II | ✅ 已通过 PR #12 完成 §2.3（GitHub Copilot / `gpt-6-luna`） |
 | **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线/交互说明与 Part II 已入稿（学号已统一修正） | ⏳ 待在 `latex_source/ai_usage_report.tex` §2.4 补充个人 AI 工具与提示词（如未使用可注明） |
 | **Wang Ling** | 3036839055 | ✅ Ch4 故事线/交互说明与 Part II 已入稿 | ✅ 已完成 §2.5（OpenAI Codex，含 4 条代表性提示词） |
