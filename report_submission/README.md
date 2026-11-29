@@ -27,7 +27,7 @@ report_submission/
 | --- | --- | --- | --- |
 | **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线/交互说明与 Part II 已入稿（可按需补充个人图） | ✅ 已补充 §2.1 全站重构与 §2.2 Ch1 的 Codex 使用说明及代表性提示词 |
 | **Qi Yingying** | 3036791019 | ✅ 已通过 PR #12 完成 Ch2 全文、矢量图及 Part II | ✅ 已通过 PR #12 完成 §2.3（GitHub Copilot / `gpt-6-luna`） |
-| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线/交互说明与 Part II 已入稿（学号已统一修正） | ⏳ 待在 `latex_source/ai_usage_report.tex` §2.4 补充个人 AI 工具与提示词（如未使用可注明） |
+| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线/交互说明与 Part II 已入稿（学号已统一修正） | ✅ 已通过 PR #14 完成 §2.4（Google Gemini，含代表性调试与界面修改提示词） |
 | **Wang Ling** | 3036839055 | ✅ Ch4 故事线/交互说明与 Part II 已入稿 | ✅ 已完成 §2.5（OpenAI Codex，含 4 条代表性提示词） |
 | **Huang Shan** | 3036807507 | ✅ Ch5 实机交互截图对比、Discussion 补全与 Part II 已入稿 | ✅ Proposal 阶段（19 条中精选 3 条代表性指令）、网站整合与报告阶段均已入稿 |
 

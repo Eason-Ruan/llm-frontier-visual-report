@@ -51,7 +51,6 @@
 \aprompt{Figure choice}{In the Chapter 1 overview on the main report page, replace Figure 1.2 with the main frontier gap chart. Leave everything else as it is.}
 \end{promptlist}
 
-\clearpage
 \subsection{Chapter 2. Companies and labs}
 \usefield{Work assisted}{Qi Yingying used AI to prototype the dashboard in Plotly and Dash, estimate monthly market capitalization from share prices and share counts, and separate company revenue from lab revenue run rates. During integration, Copilot helped revise the ECharts views, link company selections across charts and write tests for clearing a selection.}
 \usefield{Tool and model}{GitHub Copilot in Visual Studio Code with automatic model selection. The recorded model was Copilot Fusion (\texttt{gpt-6-luna}).}
@@ -71,10 +70,14 @@
 \usefield{Prompts used}{Representative prompts from the development stage.}
 \begin{promptlist}
 \aprompt{ECharts debugging and styling}{This is the latest code, got the attached error message when running, can you please help to check? \textit{[Attached \texttt{chapter3-charts.js} to debug syntax issues and refine chart alignment and styling.]}}
-\aprompt{UI and copy refinement}{For the title ``CHAPTER 3 Section 3: The Cost Cliff \& Academic Exit'' I also want to remove ``Section 3:'', please help to fix.}
+\aprompt{UI and copy refinement}{For the title `CHAPTER 3 Section 3: The Cost Cliff \& Academic Exit' I also want to remove `Section 3:', please help to fix.}
 \end{promptlist}
 
-\clearpage
+\usefield{Huang Shan --- integration}{Huang used OpenAI Codex (GPT-6/Codex family) during site integration to apply Wong's Chapter 3 overview and color specifications across the views.}
+\begin{promptlist}
+\aprompt{Applying the design specification}{Next, please update Chapter 3 using the Chapter 3 overview and color update spec I just saved in the \texttt{proj} folder. The main changes are to shorten the text and make the use of color consistent.}
+\end{promptlist}
+
 \subsection{Chapter 4. Evaluation, model sharing, talent and adoption}
 \usefield{Work assisted}{Wang Ling used AI to inspect and clean the source files, aggregate the data in Python and implement the initial linked HTML and JavaScript dashboard. It also helped prepare the English interface and a short explanation of the linked panels for the presentation.}
 \usefield{Tool and model}{OpenAI Codex. Wang's account identifies a GPT-6-based coding agent for some of this work.}
@@ -86,6 +89,7 @@
 \aprompt{Presentation}{Give me a presentation script. There are four panels in total. Develop the material above into a script that I can deliver in about 90 seconds and include an explanation of how the panels interact.}
 \end{promptlist}
 
+\clearpage
 \subsection{Chapter 5. Synthesis}
 \usefield{Work assisted}{Huang Shan used AI to revise the cross-chapter synthesis dashboard. It helped simplify the arrangement of the findings and update the navigation between the embedded and full-screen views.}
 \usefield{Tool and model}{OpenAI Codex (GPT-6/Codex family).}
