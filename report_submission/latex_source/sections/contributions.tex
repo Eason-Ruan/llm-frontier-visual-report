@@ -124,11 +124,57 @@ I contributed to writing and reviewing the proposal, final report and AI usage r
 \clearpage
 \subsection*{Wong Yan Yuet (3036656879)}
 \addcontentsline{toc}{subsection}{Wong Yan Yuet}
-\paragraph{Topic development and data preparation.}
-I developed Chapter~3 on training costs and academic participation. During the proposal stage, I inspected Epoch AI's model data, collected funding benchmarks and checked which models had a published cost estimate. Where that estimate was missing, I used reported training compute to construct a proxy and documented the conversion.
 
-\paragraph{Dashboard development and findings.}
-I built five views connecting model training costs, institutional funding, the sector of origin of notable models, training compute and lab spending (Section~\ref{sec:training-cost}, Figures~\ref{fig:ch3-costs}--\ref{fig:ch3-institutions}). The training-cost plot uses a logarithmic scale so smaller runs remain visible beside frontier models. I chose the estimated cost of a single GPT-4.5 training run as a reference for the funding chart and distinguished total institutional funding from the amount available for one run. I also standardized the industry and academia colors across the overview and dashboard, and added a reset control so readers could repeat comparisons after filtering or zooming.
+\paragraph{Scope and analytical direction.}
+My main responsibility was Chapter~3 (Section~\ref{sec:training-cost}, Figures~\ref{fig:ch3-costs}--\ref{fig:ch3-institutions}), which examines whether the rising cost of frontier AI training has exceeded the funding and computing capacity of academic institutions and smaller AI laboratories. I developed the chapter around three connected questions: how fast training costs are increasing, which organizations can plausibly afford frontier training, and what structural changes can be observed as the financial barrier rises. This became the final ``cost cliff'' narrative connecting the training-cost curve, small-lab funding comparison and academic--industry concentration analysis.
+
+My initial approach was simply to show that AI training had become more expensive and argue that academia could no longer compete. During development, however, I found that this was too simplistic. The datasets contained models at very different scales, incomplete cost information and financial measures that were not directly comparable. Much of my work therefore focused on refining the methodology, standardizing the industry and academia color palette across the overview and dashboard, adding a reset control for repeated exploration, and ensuring that the visualizations supported defensible conclusions rather than only a strong narrative.
+
+\paragraph{Developing the training-cost analysis.}
+For Chart~3.1, I worked primarily with the Epoch AI model-level dataset. My first visualization used a conventional linear cost axis, but the lower-cost observations became almost invisible because frontier models costing tens or hundreds of millions of U.S.\ dollars dominated the scale. I therefore changed the vertical axis to a logarithmic scale, which preserved the underlying dollar values while making models across several orders of magnitude readable (Figure~\ref{fig:contrib-wyy-training-cost}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{figures/contrib_wyy_training_cost.png}
+\caption{Chapter~3 training-cost view (Chart~3.1) during dashboard refinement. The logarithmic vertical axis spans 2023 U.S.\ dollar estimates across multiple orders of magnitude while letting readers filter by access mode and compare academic, industrial, open-weight and closed-weight patterns alongside the ecosystem-wide trend ($\approx 1.8{\times}/\text{yr}$).}
+\label{fig:contrib-wyy-training-cost}
+\end{figure}
+
+Incomplete cost data created another challenge. Where training compute was available without a corresponding training-cost estimate, I tested a FLOP-to-cost conversion to produce a consistent compute-cost proxy. This required an important distinction: estimated compute cost is not equivalent to a developer's total expenditure, which may also include failed experiments, researchers, data acquisition, infrastructure, post-training and evaluation. I consequently revised the dashboard language to avoid presenting estimated training-compute costs as audited expenditure. I also classified models by academic versus industrial origin and by open- versus closed-weight accessibility. Initially, I expected open-weight models to remain more accessible to academia. Instead, the visualization showed that many high-cost open-weight models were also produced by well-funded industrial organizations. I therefore refined the conclusion: the increasing barrier is associated with frontier-scale training itself, rather than only with proprietary models.
+
+\paragraph{Reconciling different growth-rate estimates.}
+A major analytical issue emerged when my regression produced an ecosystem-wide cost-growth rate of approximately $1.8\times$ per year rather than the approximately $3.5\times$ frontier growth rate I initially expected. I checked the filtering and regression before realizing that the figures measure different populations. My regression includes a broader set of released models, including many mid-sized and increasingly efficient models, whereas the higher growth estimate represents movement of the upper frontier or cost envelope. This changed how I presented the result. Instead of forcing my chart to reproduce a predefined statistic, I retained the rate supported by the chosen sample and distinguished ecosystem-wide growth from frontier-boundary growth. This was an important lesson from the project: quantitative results can only be compared after confirming that their definitions, samples and time periods are consistent.
+
+\paragraph{Designing the small-lab cost barrier.}
+Chart~3.2 required the greatest conceptual iteration. I initially considered comparing each laboratory's funding with an annual average frontier cost. However, the result was difficult to interpret and mixed funding observations from different dates. I therefore moved to a common contemporary benchmark based on the approximately \$366 million estimated training-compute cost of GPT-4.5 in the dataset, defining a ``frontier-run equivalent'' as:
+\[
+\text{Frontier-run equivalent} = \frac{\text{Selected funding measure}}{\text{\$366 million}}.
+\]
+This gives the chart an intuitive $1.0\times$ threshold representing one benchmark training run (Figure~\ref{fig:contrib-wyy-cost-barrier}). For example, a \$2 million academic grant represents approximately $0.0055\times$, or 0.55\%, of the benchmark. The exercise also exposed an important limitation: valuation, cumulative funding and individual funding rounds cannot be treated as equivalent to available cash. I therefore changed the interpretation from literal ``affordability'' to a \emph{funding-equivalent stress test}. This is deliberately generous because it assumes the selected funding amount could theoretically be devoted entirely to compute, even though actual laboratories must also fund staff, data, infrastructure, inference and other operating costs. I also replaced overly absolute framing such as ``survived'' or ``priced out'' in our report text with more cautious competitiveness categories.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.54\linewidth]{figures/contrib_wyy_cost_barrier.png}
+\caption{Delivered Chapter~3 funding comparison card (Chart~3.2). The dashed $1{\times}$ benchmark scales reported startup financing and illustrative academic budgets against the estimated \$366 million compute cost of one GPT-4.5 run on a logarithmic axis.}
+\label{fig:contrib-wyy-cost-barrier}
+\end{figure}
+
+\paragraph{Developing the ``Triple Moat''.}
+For Section~3.3, my initial plan focused only on the declining academic share of notable AI models. Although visually clear, this did not fully connect the result with the financial barrier identified earlier. I therefore expanded the final analysis into three complementary dimensions: model output, physical compute and corporate expenditure (Figure~\ref{fig:contrib-wyy-academic-exit}). The first view shows the decline in academia's independent share of notable models and the corresponding increase in industrial participation. The second compares training compute on a logarithmic scale, revealing a large gap between the highest academic and industrial observations. The third introduces OpenAI and Anthropic expenditure to demonstrate the wider financial resources required to sustain frontier operations beyond a single training run. Together, these became the ``Triple Moat'': concentration in model output, a physical compute gap and a multi-billion-dollar financial barrier.
+
+Designing the three views also required me to avoid overstating individual statistics. For example, the roughly $200\times$ gap between the plotted academic and industrial maxima (and over $400\times$ between the latest 2025 observations) reflects the selected examples rather than every industrial and academic model. Similarly, R\&D and inference expenditure were kept distinct in our interpretation because combining them and describing the total only as R\&D would be misleading.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/contrib_wyy_academic_exit.png}
+\caption{Delivered Chapter~3 ``Triple Moat'' card (Section~3.3). Three coordinated views connect declining independent academic share of notable models (left) with the logarithmic training-compute gap (center) and multi-billion-dollar annual spending at Anthropic and OpenAI (right).}
+\label{fig:contrib-wyy-academic-exit}
+\end{figure}
+
+\paragraph{Reflection and lessons learned.}
+The most important lesson from Chapter~3 was that producing a persuasive visualization is easier than producing a defensible interpretation. Several early statements---such as academia being ``completely priced out'', startups being able to ``afford'' an exact number of models, or rising cost directly causing industrial concentration---were stronger than the evidence justified. I therefore revised the final language to distinguish observations from interpretation and to acknowledge other factors such as researcher migration, accelerator access, proprietary data and industry--academia collaboration.
+
+I also learned to be more cautious when filling gaps in imperfect datasets. Estimating compute cost from FLOPs can support comparison when its assumptions are explicitly stated, but treating valuation as spendable capital changes the meaning of the underlying data. Similarly, logarithmic scales solved an important visualization problem but required careful labeling so that readers would not interpret vertical distance as a linear dollar difference. Overall, my contribution evolved from demonstrating a predetermined ``cost cliff'' into testing whether that argument was actually supported by the available evidence. The final analysis is consequently more restrained than my initial design, but also more defensible: the evidence does not show that academia and smaller laboratories can no longer contribute to AI research, but it does indicate that independently training general-purpose models at the absolute frontier has become increasingly concentrated among organizations with exceptional access to capital and large-scale computing infrastructure.
 
 \clearpage
 \subsection*{Wang Ling (3036839055)}
