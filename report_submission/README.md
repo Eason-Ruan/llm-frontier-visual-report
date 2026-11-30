@@ -9,7 +9,7 @@
 ```text
 report_submission/
 ├── README.md                              # 本说明文档
-├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（17 页：Part I 13 页 + References 1 页 + Part II 3 页）
+├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（当前 20 页：Part I 13 页 + References 1 页 + Part II 6 页）
 ├── COMP7507_Group3_AI_Usage_Report.pdf    # AI 使用披露报告 PDF（4 页）
 ├── COMP7507_Group3_LaTeX_Source.zip       # 可直接上传 Overleaf 编译的干净 LaTeX 源码压缩包
 └── latex_source/                          # 展开的可编辑 LaTeX 源码（支持 GitHub PR 逐行协作）
@@ -21,17 +21,33 @@ report_submission/
     └── figures/                           # 全部矢量 PDF 图表与实机截图
 ```
 
-## 二、当前全员完成进度
+## 二、最新助教要求：全员扩充 Part II（Individual Contributions）
 
-| 成员 | 学号 | Final Report（Part I & Part II） | AI Usage Report |
-| --- | --- | --- | --- |
-| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线/交互说明与 Part II 已入稿（可按需补充个人图） | ✅ 已补充 §2.1 全站重构与 §2.2 Ch1 的 Codex 使用说明及代表性提示词 |
-| **Qi Yingying** | 3036791019 | ✅ 已通过 PR #12 完成 Ch2 全文、矢量图及 Part II | ✅ 已通过 PR #12 完成 §2.3（GitHub Copilot / `gpt-6-luna`） |
-| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线/交互说明与 Part II 已入稿（学号已统一修正） | ✅ 已通过 PR #14 完成 §2.4（Google Gemini，含代表性调试与界面修改提示词） |
-| **Wang Ling** | 3036839055 | ✅ Ch4 故事线/交互说明与 Part II 已入稿 | ✅ 已完成 §2.5（OpenAI Codex，含 4 条代表性提示词） |
-| **Huang Shan** | 3036807507 | ✅ Ch5 实机交互截图对比、Discussion 补全与 Part II 已入稿 | ✅ Proposal 阶段（19 条中精选 3 条代表性指令）、网站整合与报告阶段均已入稿 |
+根据课程论坛助教 Irene 的最新回复，Part II（个人贡献，位于 References 之后、与 Part I 合订在同一份 PDF 内）需满足以下要求：
+- **篇幅与配图**：每人上限 5 页，**助教明确提示通常每人写 2–3 页并配图（typically 2–3 pages with images）**；每位成员必须独立完成，缺写会扣分。
+- **内容定位（Self-reflection）**：不要只复述 Part I 结论，而应作为**过程记录与自我反思**，详细写出主报告未展开的思考路径、数据处理与可视化试错、方案迭代/砍功能的取舍、排障调试过程以及个人复盘。
+- **统一格式规范（请直接参照 `latex_source/sections/contributions.tex` 中已扩写完成的 `Huang Shan` 段落，共 3 页 + 3 张实机图）**：
+  1. 每位成员前使用 `\clearpage` 独立起页，标题格式保持 `\subsection*{Name (Student ID)}`；
+  2. 段首统一使用 `\paragraph{小标题.}`（顶格粗体行内标题，切勿用裸 `\textbf{...}` 以免产生首行缩进错位）；
+  3. 个人截图统一放入 `latex_source/figures/`（建议命名 `contrib_<缩写>_<主题>.png`），使用 `\begin{figure}[H]`、`width=\linewidth`，图注统一采用「首句概述标题. 具体面板/状态说明.」格式；
+  4. 正文通过 `Section~\ref{...}`、`Table~\ref{...}`、`Figures~\ref{...}` 与 Part I 保持交叉引用，全文统一使用 `U.S.` 与 LaTeX 破折号 `---` / `--`。
+- **各成员建议补充方向**：
+  - **Ruan Lixin（Ch1 & 全站重构）**：展开 53.2% 许可证字符串映射排障、长按改横向拖拽交互迭代、Figma 落地与嵌入式/全屏状态保持机制，配 Ch1 交互状态截图与全站重构/Figma 对比图；
+  - **Qi Yingying（Ch2）**：在现有 1 页 + `ch2_dashboard.png` 基础上，展开 Plotly/Dash → ECharts 迁移、股价改市值与拆分 Lab Run Rate、框选透明度与 Reset 缺陷修复等过程反思，并补充关键交互态/对比截图至 2–3 页；
+  - **Wong Yan Yuet（Ch3）**：展开 288 条 Epoch 记录中 259 条缺失成本用 FLOP 代理推算的权衡、选择 GPT-4.5 作基准的思考、行业/学界色彩统一与 ECharts 调试过程，配 Ch3 完整仪表盘与筛选/缩放状态截图；
+  - **Wang Ling（Ch4）**：展开放弃双轴改用对齐双面板的试错、构造 `Fixed 61` 固定队列排查名单扩张偏差、处理 140K 战报首尾残缺周与 BTOS 18.4% 抑制格子的取舍，配 Ch4 完整仪表盘与联动刷选/90% 置信区间截图。
 
-## 三、如何编辑与重新编译 PDF
+## 三、当前全员完成进度
+
+| 成员 | 学号 | Part I（主体章节） | Part II（个人反思，目标 2–3 页 + 配图） | AI Usage Report |
+| --- | --- | --- | --- | --- |
+| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线、矢量图与实机图已定稿 | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.1 & §2.2 |
+| **Qi Yingying** | 3036791019 | ✅ Ch2 全文、表格与矢量图已定稿 | ⏳ 当前 1 页/1 图，待补充过程反思与截图扩写至 2–3 页提交 PR | ✅ 已完成 §2.3 |
+| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线与矢量图已定稿（学号已修正） | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.4（PR #14） |
+| **Wang Ling** | 3036839055 | ✅ Ch4 故事线与矢量图已定稿 | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.5 |
+| **Huang Shan** | 3036807507 | ✅ Ch5 实机截图对比、Discussion 与 Conclusion 已定稿 | ✅ **已完成扩写（3 页 + 3 张实机图：Figures 11–13，可作全员模板）** | ✅ 已完成 Proposal、整合与报告阶段 |
+
+## 四、如何编辑与重新编译 PDF
 
 ### 方式 A：本地编译（TeX Live / TinyTeX）
 直接修改 `report_submission/latex_source/` 中的 `.tex` 文件，然后运行：
