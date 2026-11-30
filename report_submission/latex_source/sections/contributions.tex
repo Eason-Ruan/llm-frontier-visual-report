@@ -3,14 +3,31 @@
 
 \subsection*{Ruan Lixin (3036838453)}
 \addcontentsline{toc}{subsection}{Ruan Lixin}
-\paragraph{Topic development and data preparation.}
-I developed the Chapter~1 leaderboard explorer and redesigned the shared website. During the proposal stage, I prototyped the leaderboard view and checked how 40 distinct license strings mapped to our four categories. I made the license rule visible in the interface so readers could compare the count of all models with released weights against the narrower count under Apache or MIT licenses.
+\paragraph{Auditing the license data.}
+I developed the Chapter~1 leaderboard explorer and led the redesign of the shared website. My Python prototype exposed a data issue. The original license mapping covered only 53.2\% of the 52,170 rows in the overall leaderboard. For example, it recognized \texttt{Apache-2.0} but missed \texttt{Apache 2.0}, a label used on 6,779 rows. I normalized variants through explicit aliases and checked historical model-card evidence for four ambiguous models. Classification coverage reached 99.97\%, with 15 rows still marked unknown.
 
-\paragraph{Dashboard development and findings.}
-In the explorer (Section~\ref{sec:arena-ranks}, Figures~\ref{fig:ch1-ranks}--\ref{fig:ch1-dashboard}), I represented each model by a block at its recorded rank. Readers can move between monthly snapshots, change the rank cutoff, inspect a model's license and compare the highest-ranked open-weight and proprietary models. I kept empty places visible in the early, smaller pools. The resulting view shows both the longer decline in open-weight representation and the brief return of DeepSeek R1 to first place in early 2025.
+I used classification coverage to check the mapping rules. The historical model-card review covered specific releases, so I kept the source license visible in the model table and retained a separate category for unresolved cases. The Apache/MIT toggle lets readers inspect the narrower license group without changing which models are in the snapshot.
 
-\paragraph{Website architecture and verification.}
-I also redesigned the common navigation and chapter layouts. A reader can expand a dashboard, inspect a selection in full screen and return to the story with that selection intact. I checked this behavior across screen sizes and documented the results for the team.
+\paragraph{Choosing the baseline and chart views.}
+The final May 2023 snapshot contained only 13 models, and early proprietary coverage was limited. I kept empty positions visible and used February 2024, the first complete Top~50, as the baseline for the main share comparison. Tied entries remain in the selection and are grouped by outlines in the ranked view. The actual number of selected models determines the denominator. This matters because a normalized composition chart can make a small roster look complete.
+
+I built separate views for composition and frontier rank. The composition view tracks representation across the selected ranks. The frontier view compares each group's best rank in the full snapshot. Across the two snapshots in which DeepSeek~R1 ranked first, the number of open-weight models in the Top~50 fell from 22 to 16. Showing both views kept that contrast visible (Section~\ref{sec:arena-ranks}, Figures~\ref{fig:ch1-ranks}--\ref{fig:ch1-dashboard}).
+
+\clearpage
+\paragraph{Refining the month comparison.}
+The first range gesture required a hold before dragging. I switched to a direct horizontal drag and kept a click for selecting a single month. The comparison card shows both endpoint shares and their difference, while the chart preserves the months in between. From February 2024 to September 2026, the share drops from 80\% to 18\%, a difference of 62 percentage points, with the 2025 rebound still visible (Figure~\ref{fig:contrib-rl-month-comparison}).
+
+Readers can click the composition Insight to return to the full Top~50 or jump to the Top~10 frontier view to inspect the rank gap. The transition keeps model blocks recognizable and respects the reduced-motion setting.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/contrib_rl_month_comparison.png}
+\caption{Chapter~1 month comparison in the expanded Storyboard panel. The selection spans the first complete Top~50 in February 2024 and the latest snapshot in September 2026. The comparison card shows the endpoint shares above the monthly series.}
+\label{fig:contrib-rl-month-comparison}
+\end{figure}
+
+\paragraph{Reflection.}
+Next time, I would set up a small regression fixture for license aliases, unknown values, tied ranks and underfilled months before building the first chart. I would also test single-month selection and range comparison as soon as the timeline becomes interactive. Those checks would make the data and interaction decisions easier to verify during integration.
 
 \clearpage
 \subsection*{Huang Shan (3036807507)}
