@@ -9,7 +9,7 @@
 ```text
 report_submission/
 ├── README.md                              # 本说明文档
-├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（共 32 页：Part I 第 1–16 页，References 第 17 页，Part II 第 18–32 页）
+├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（共 31 页：Part I 第 1–15 页，References 第 16 页，Part II 第 17–31 页）
 ├── COMP7507_Group3_AI_Usage_Report.pdf    # AI 使用披露报告 PDF（4 页）
 ├── COMP7507_Group3_LaTeX_Source.zip       # 可直接上传 Overleaf 编译的干净 LaTeX 源码压缩包
 └── latex_source/                          # 展开的可编辑 LaTeX 源码（支持 GitHub PR 逐行协作）
@@ -32,20 +32,20 @@ report_submission/
   3. 个人截图统一放入 `latex_source/figures/`（建议命名 `contrib_<缩写>_<主题>.png`），使用 `\begin{figure}[H]`、`width=\linewidth`，图注统一采用「首句概述标题. 具体面板/状态说明.」格式；
   4. 正文通过 `Section~\ref{...}`、`Table~\ref{...}`、`Figures~\ref{...}` 与 Part I 保持交叉引用，全文统一使用 `U.S.` 与 LaTeX 破折号 `---` / `--`。
 - **各成员建议补充方向**：
-  - **Ruan Lixin（Ch1）**：第 18–19 页已说明许可证字符串映射排障、榜单比较基准与横向拖拽交互迭代，并配有 Ch1 月份对比实机图；
-  - **Qi Yingying（Ch2）**：第 23–25 页已说明公司与模型名的匹配、可行性分析、Dashboard 2 的图表及交互迭代，以及报告整合工作，并配有完整仪表盘与筛选状态截图。
-  - **Wong Yan Yuet（Ch3）**：第 26–29 页已完成扩写，涵盖训练成本对数分析、生态 vs. 前沿增速辨析、GPT-4.5 基准压力测试、“Triple Moat” 三维扩展与反思，并配有 3 张 Ch3 实机/迭代截图（Figures 18–20）。
-  - **Wang Ling（Ch4）**：第 30–32 页已完成 3 页个人反思，涵盖双轴方案取舍、`Fixed 61` 固定队列、140k 首尾残缺周、行业抑制值与全国采用率的区别、局部选择和全局时间联动、界面迭代及后续改进，并配有 3 张实际截图（Figures 21–23）。
+  - **Ruan Lixin（Ch1）**：第 17–18 页已说明许可证字符串映射排障、榜单比较基准与横向拖拽交互迭代，并配有 Ch1 月份对比实机图（Figure 12）；
+  - **Qi Yingying（Ch2）**：第 22–24 页已说明公司与模型名的匹配、可行性分析、Dashboard 2 的图表及交互迭代，以及报告整合工作，并配有完整仪表盘与筛选状态截图（Figures 16–17）；
+  - **Wong Yan Yuet（Ch3）**：第 25–28 页已完成扩写，涵盖训练成本对数分析、生态 vs. 前沿增速辨析、GPT-4.5 基准压力测试、“Triple Moat” 三维扩展与反思，并配有 3 张 Ch3 实机/迭代截图（Figures 18–20）；
+  - **Wang Ling（Ch4）**：第 29–31 页已完成 3 页个人反思，涵盖双轴方案取舍、`Fixed 61` 固定队列、140k 首尾残缺周、行业抑制值与全国采用率的区别、局部选择和全局时间联动、界面迭代及后续改进，并配有 3 张实际截图（Figures 21–23）。
 
 ## 三、当前全员完成进度
 
 | 成员 | 学号 | Part I（主体章节） | Part II（个人反思，目标 2–3 页 + 配图） | AI Usage Report |
 | --- | --- | --- | --- | --- |
-| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线与实机图已整理 | ✅ 第 18–19 页，含许可证核查、比较基准、交互迭代与 1 张实机图 | ✅ 已完成 §2.1 & §2.2 |
-| **Qi Yingying** | 3036791019 | ✅ 第 4–8 页，含完整 dashboard、两组八联图与机构对比 | ✅ 第 23–25 页，含可行性表、完整 dashboard 与筛选状态对照 | ✅ 已完成 §2.3 |
-| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线与实机图已整理（学号已修正） | ✅ 第 26–29 页，含训练成本、融资基准与 Triple Moat 反思及 3 张实机图（Figures 18–20） | ✅ 已完成 §2.4（PR #14） |
-| **Wang Ling** | 3036839055 | ✅ Ch4 故事线与实机图已整理 | ✅ 第 30–32 页，3 页个人反思 + 3 张 Ch4 实机图（Figures 21–23），含数据口径、残缺周、联动与界面迭代 | ✅ 已完成 §2.5 |
-| **Huang Shan** | 3036807507 | ✅ Ch5 实机截图对比、Discussion 与 Conclusion 已定稿 | ✅ **已完成扩写（3 页 + 3 张实机图：Figures 13–15，可作全员模板）** | ✅ 已完成 Proposal、整合与报告阶段 |
+| **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线与实机图已整理 | ✅ 第 17–18 页，含许可证核查、比较基准、交互迭代与 1 张实机图（Figure 12） | ✅ 已完成 §2.1 & §2.2 |
+| **Qi Yingying** | 3036791019 | ✅ 第 4–8 页，含完整 dashboard、两组八联图与机构对比 | ✅ 第 22–24 页，含可行性表、完整 dashboard 与筛选状态对照（Figures 16–17） | ✅ 已完成 §2.3 |
+| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线与实机图已整理（学号已修正） | ✅ 第 25–28 页，含训练成本、融资基准与 Triple Moat 反思及 3 张实机图（Figures 18–20） | ✅ 已完成 §2.4（PR #14） |
+| **Wang Ling** | 3036839055 | ✅ Ch4 故事线与实机图已整理 | ✅ 第 29–31 页，3 页个人反思 + 3 张 Ch4 实机图（Figures 21–23），含数据口径、残缺周、联动与界面迭代 | ✅ 已完成 §2.5 |
+| **Huang Shan** | 3036807507 | ✅ Ch5 实机截图对比、Discussion 与 Conclusion 已定稿 | ✅ 第 19–21 页，3 页个人反思 + 3 张实机图（Figures 13–15） | ✅ 已完成 Proposal、整合与报告阶段 |
 
 ## 四、如何编辑与重新编译 PDF
 
