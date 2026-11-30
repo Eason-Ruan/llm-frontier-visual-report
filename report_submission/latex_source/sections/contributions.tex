@@ -194,10 +194,59 @@ The most important lesson from Chapter~3 was that producing a persuasive visuali
 I also learned to be more cautious when filling gaps in imperfect datasets. Estimating compute cost from FLOPs can support comparison when its assumptions are explicitly stated, but treating valuation as spendable capital changes the meaning of the underlying data. Similarly, logarithmic scales solved an important visualization problem but required careful labeling so that readers would not interpret vertical distance as a linear dollar difference. Overall, my contribution evolved from demonstrating a predetermined ``cost cliff'' into testing whether that argument was actually supported by the available evidence. The final analysis is consequently more restrained than my initial design, but also more defensible: the evidence does not show that academia and smaller laboratories can no longer contribute to AI research, but it does indicate that independently training general-purpose models at the absolute frontier has become increasingly concentrated among organizations with exceptional access to capital and large-scale computing infrastructure.
 
 \clearpage
+\begingroup
+\setlength{\parskip}{5pt}
+\linespread{1.10}\selectfont
 \subsection*{Wang Ling (3036839055)}
 \addcontentsline{toc}{subsection}{Wang Ling}
-\paragraph{Topic development and data preparation.}
-I prepared the Chapter~4 datasets and built its initial standalone dashboard. I checked the time coverage and denominators for Arena evaluations and battles, Hugging Face repository counts, national talent flows and the U.S.\ Census business adoption survey. For Arena, I compared changes across the full roster with a fixed cohort of 61 models to examine how much roster turnover affected the trend.
+\paragraph{From a broad storyline to measurable questions.}
+I prepared the Chapter 4 datasets and developed the initial standalone HTML/JavaScript dashboard with AI assistance. My task was to connect the leaderboard story with evaluations, model supply, talent and business adoption. I first needed to understand what each source measured. Reviewing the proposal, task list and local files showed that these sources could be aligned by time, but did not describe the same people or organizations. This became the main design problem behind my contribution. The corresponding group results appear in Section~\ref{sec:ecosystem}, Figures~\ref{fig:ch4supply}--\ref{fig:ch4context}.
 
-\paragraph{Dashboard development and findings.}
-I designed four panels with a common date selection (Section~\ref{sec:ecosystem}, Figures~\ref{fig:ch4supply}--\ref{fig:ch4context}). A reader can narrow the period or pin a date across the views, while the model selector applies to battle exposure and the country selector applies to talent flows. I included an option to display the adoption survey's 90\% confidence intervals. Comparing the first panel's two series showed that proprietary models gained recorded evaluation share during 2024--2025 while the quarterly number of new Hugging Face repositories also increased. The independent scales and labels preserve the different populations behind those observations.
+An early plan proposed a dual-axis ``scissors gap'' between proprietary evaluation share and open-model activity. I replaced that proposed comparison with separate aligned panels. One series is a percentage of recorded Arena evaluations; the other counts newly created Hugging Face repositories. A crossing or distance between arbitrarily scaled axes would not have a useful numerical meaning. Keeping independent units made the observation clearer: proprietary evaluation share increased while platform supply expanded. Repositories include different tasks and derived versions, so I treated creation as supply rather than quality.
+
+\paragraph{Checking a changing model roster.}
+The Arena roster grew from 66 models in 2024Q1 to 291 in 2025Q4. I compared the full roster with 61 models having valid vote records at all eight quarter-end snapshots. Within each snapshot I divided proprietary recorded evaluations by the corresponding total, without adding successive snapshots. The full-roster share rose from 50.28\% to 56.17\%; the fixed-cohort share rose from 50.74\% to 64.23\%. The direction persisted, but the different trajectories showed why the sample definition mattered. I retained both series rather than choosing the more dramatic increase. The fixed cohort excludes new entrants, so it is a sensitivity check rather than a replacement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/contrib_wl_overview.png}
+\caption{Chapter 4 dashboard in the common 2024--2025 window. Evaluation share and repository supply retain separate units, while the Fixed 61 control exposes an alternative sample definition.}
+\label{fig:contrib-wl-overview}
+\end{figure}
+\clearpage
+\paragraph{Rebuilding weekly exposure.}
+I read all seven 140k shards rather than treating one file as the full sample. Removing ten same-model pairings left 135,624 battles and 271,248 model appearances. Each battle contributed one appearance for each side. Weekly exposure divided a model's appearances by all appearances that week, even when only a few curves were selected. This prevented the selector from silently redefining the denominator.
+
+The curated Top-5 table contained only weeks in which those models appeared, so it could not independently supply a complete weekly sample-volume strip. Rebuilding from the raw records recovered all 15 week buckets and all 53 models. The boundary weeks had only four observed days each. I marked them as partial and provided a Full weeks control. The Top-5 combined share was 28.03\% in the week beginning 2 June, 15.73\% in the final full week and 13.94\% in the partial final week. This showed how coverage can change an endpoint. I also kept ``both bad'' separate from ordinary ties: 15,754 battles, or 11.62\%, received this outcome.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/contrib_wl_full_weeks.png}
+\caption{Exposure with Full weeks enabled in the battle window. Removing the partial boundary weeks changes coverage while retaining all-model weekly denominators for the selected curves.}
+\label{fig:contrib-wl-full-weeks}
+\end{figure}
+\paragraph{Preserving missing values.}
+The talent window contained 674 observations out of 693 possible country-month combinations. I preserved the 19 missing combinations rather than treating absence as zero netflow. In BTOS, 199 of 1,080 industry-period cells for actual AI use were suppressed, about 18.4\%. The national series did not contain these suppressed values. I therefore used the 54-period national series as the main adoption view and kept the detailed industry comparison outside the four-panel core. This reduced density without inventing missing industry estimates.
+
+\paragraph{Making the links explicit.}
+I implemented global date filtering and date pinning, while restricting model selection to Exposure and country selection to Talent. Pinning compares nearby real observations with their actual dates; it does not generate observations for unrecorded days. Quarterly, weekly, monthly and fortnightly records retain their own time keys. This also explained why the battle preset needed to include Monday week keys even though the first actual battle occurred on Thursday.
+
+\clearpage
+\paragraph{Iterating the interface.}
+My first overview contained twelve analytical panels. Reviewing the chapter's role led me to reduce the main display to four groups and keep secondary analyses outside the core. I revised the standalone interface to English, identified Chatbot Arena as the evaluation source, shortened the text and fitted the desktop layout to one screen. Small screens used view tabs rather than shrinking every chart. Browser checks covered presets, country and model controls, full-week selection, date linking and export. Later ECharts migration and shared-site integration were separate team contributions; my work supplied the initial dashboard, curated data and interaction rules.
+
+For adoption, I retained a toggle for pointwise approximate 90\% intervals, using the estimate plus or minus 1.645 standard errors. The final 10.0\% estimate had an interval of about 9.64\%--10.36\%. I used selected Epoch Publication date records as time references. The survey measures broad U.S.\ business AI use, so changing a model or talent country must not change its population.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/contrib_wl_adoption.png}
+\caption{U.S.\ business adoption on All dates with the 90\% interval enabled. Shading expresses survey uncertainty; selected model events provide temporal reference points rather than a business-to-model connection.}
+\label{fig:contrib-wl-adoption}
+\end{figure}
+\paragraph{Lessons and future improvements.}
+My main lesson was that linked charts need a clear data contract before visual polish. A control can make a display feel connected while quietly changing a denominator or implying an absent relationship. I learned to identify what one row represents, check valid dates and distinguish snapshot shares from accumulated counts. Preparing a short demonstration also exposed explanations that were too technical, particularly the difference between evaluation share, winning and exposure.
+
+Next time, I would prepare a small data dictionary and boundary checks before the first prototype. I would test partial weeks, missing months, changing rosters, empty selections and out-of-coverage dates from the start. I would also agree earlier on the chapter's four questions and the shared charting framework. These steps would reduce repeated layout work and leave more time to test whether a new reader understands the controls and evidence.
+
+\par
+\endgroup
