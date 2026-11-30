@@ -10,13 +10,13 @@ The cost panel places each model at its publication date and estimated pre-train
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch3-costs.pdf}
-\caption{Model-level training cost and institutional funding on logarithmic scales. Panel~A plots all 288 cost observations, including one FLOP proxy above the dashboard's \$800 million axis limit; Panel~B scales institutional funding against one GPT-4.5 run (dashed line, \$366 million), with asterisks denoting illustrative academic budgets.}
+\caption{Model-level training compute costs and institutional funding relative to one frontier run, both on logarithmic scales. Left: estimated pre-training compute cost in millions of 2023 U.S.\ dollars across 288 models from 2023--2026 (colored by developer sector, shaped by open versus closed weights, with a dashed log-linear trend and one FLOP-based proxy above the dashboard's \$800 million axis cap). Right: selected institutional funding and illustrative academic budgets (asterisks) expressed as multiples of one GPT-4.5 training run (vertical dashed line at \$366 million).}
 \label{fig:ch3-costs}
 \end{figure}
 
-Figure~\ref{fig:ch3-costs}A makes clear why both the cost and the access label matter. In 2025, the Epoch cost field gives \$218 million for Grok 3, \$366 million for GPT-4.5 and \$388 million for Grok 4, all closed-weight releases. Switching the dashboard's model filter to open weights still leaves expensive runs, including a \$156 million FLOP-based estimate for Llama Nemotron Ultra 253B. The selector updates the scatterplot and its fit. Readers can box-zoom around the 2025 releases and hover to identify each model. The proxies dominate the sample, so we use a model with a source cost estimate, GPT-4.5, as the reference for the funding comparison.
+Figure~\ref{fig:ch3-costs} (left) makes clear why both the cost and the access label matter. In 2025, the Epoch cost field gives \$218 million for Grok 3, \$366 million for GPT-4.5 and \$388 million for Grok 4, all closed-weight releases. Switching the dashboard's model filter to open weights still leaves expensive runs, including a \$156 million FLOP-based estimate for Llama Nemotron Ultra 253B. The selector updates the scatterplot and its fit. Readers can box-zoom around the 2025 releases and hover to identify each model. The proxies dominate the sample, so we use a model with a source cost estimate, GPT-4.5, as the reference for the funding comparison.
 
-Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}B). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
+Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}, right). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
 
 \clearpage
 \subsection{Who produced notable models?}
@@ -26,7 +26,7 @@ The origin, compute and spending panels in Figure~\ref{fig:ch3-institutions} app
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch3-institutions.pdf}
-\caption{Institutional participation across three dashboard views. Panel~A shows notable-model origins (Joint denotes industry--academia collaboration); Panel~B plots six academic and eleven industry training-compute cases; Panel~C reports annual lab spending, which includes different expense categories across years.}
+\caption{Institutional participation across three views from the Chapter~3 dashboard. Left: share of each year's notable models by developer sector (2023--2025; Joint denotes industry--academia collaboration). Center: training compute in FLOPs on a logarithmic scale for six academic and eleven industry model runs. Right: annual spending in billions of U.S.\ dollars for Anthropic and OpenAI in 2024--2025 (reported expense categories differ across years).}
 \label{fig:ch3-institutions}
 \end{figure}
 
