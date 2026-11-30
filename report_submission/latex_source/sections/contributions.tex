@@ -1,5 +1,5 @@
-\section*{Individual contributions}
-\addcontentsline{toc}{section}{Individual contributions}
+\section*{Part II. Individual contributions}
+\addcontentsline{toc}{part}{Part II. Individual contributions}
 
 \subsection*{Ruan Lixin (3036838453)}
 \addcontentsline{toc}{subsection}{Ruan Lixin}
@@ -59,21 +59,67 @@ Looking back on the process, two lessons stand out. First, enforcing data-covera
 \clearpage
 \subsection*{Qi Yingying (3036791019)}
 \addcontentsline{toc}{subsection}{Qi Yingying}
-\paragraph{Topic development and data preparation.}
-I helped frame the comparison between listed companies and independent AI labs and assessed which sources could support it. The stock-price file lacked share counts, so I assembled historical shares outstanding and matched them to closing prices to obtain 225 monthly market-capitalization observations across five issuers. I extracted annual revenue from SEC filings, retained the observation dates of the labs' reported revenue run rates and reconciled organization names with the publication data. I also documented why the business adoption survey could not identify which lab supplied a company's AI tools.
 
-\paragraph{Dashboard development and findings.}
-I designed and implemented the full Chapter~2 dashboard (Section~\ref{sec:commercial-scale}, Table~\ref{tab:ch2-shares} and Figures~\ref{fig:ch2-listed}--\ref{fig:ch2-comparison}; Figure~\ref{fig:contrib-ch2-dashboard}). I linked the organization and year filters, added the linear and logarithmic axes for lab revenue and tested whether clearing a chart selection restored the previous set of companies. I checked that hiding peers preserved the original denominator in each share chart. Switching axes showed that Anthropic grew faster proportionally over 2025 while OpenAI added more annualized revenue. Matching the financial and publication views showed that Alphabet and Meta each recorded higher sales but fewer indexed AI papers from 2023 to 2024. I also reviewed the other chapter dashboards, shared feedback on their charts and interactions, and integrated my revisions into the group website through GitHub pull requests.
+\paragraph{Topic selection, source preparation and feasibility.}
+Before our first meeting, each of us proposed a possible project topic. At the meeting we compared the proposals and chose to investigate the changing position of open labs and large companies in frontier AI. I took responsibility for a question that the leaderboard alone could not answer. If a company appeared near the top, did that prominence also show up in its economic growth or published research? I reviewed the stock-price, SEC, Stanford AI Index and Emerging Technology Observatory (ETO) files with this question in mind. We discussed what each record represented, which organizations it covered and which comparisons we could make across sources.
 
-\paragraph{Writing and verification.}
-I contributed to writing and reviewing the proposal, the final report and the AI usage report. For the proposal, I identified which financial comparisons our sources could support and where coverage was incomplete. For the final report, I organized the Chapter~2 findings around the difference between valuation and sales, then checked the numerical examples and figure captions against the dashboard. For the AI usage report, I selected development prompts from my Copilot sessions and reviewed their English translations for accuracy.
+I prepared a working table connecting model names and model families to their developers, then matched those developers to the names in the financial and publication files. For example, Qwen records belong to Alibaba, while Meta's Llama models appear under the Hugging Face publisher name \texttt{meta-llama}. The financial data identify Google by the ticker \texttt{GOOGL}, and ETO calls the institution \emph{Alphabet (including Google)}. I used one display name for these Google records. I kept a missing series empty when there was no corresponding record, as with Alibaba's sales in our five-issuer sample. This let me follow the same organization through multiple views without assigning a parent company's entire revenue to a particular model.
+
+I wrote a feasibility analysis of commercial scale, investment, publications and patents, votes and downloads, and business adoption and jobs. Some gaps called for a further search. I looked for historical shares outstanding and checked \texttt{get\_shares\_full} in the \texttt{yfinance} client, since closing prices by themselves do not measure a firm's equity value. OpenAI and Anthropic had no public share price. I located the Stanford AI Index series labelled \emph{Annualized revenue} and checked its organization labels and observation dates. I flagged the download proposal for follow-up. During prototyping I asked Copilot to investigate its historical coverage. One search was \emph{Hugging Face historical model downloads per year API}. The available files contained recent download counts with uneven coverage across organizations. They could not support the proposed annual histories.
+
+I tested the academic part of the question against ETO's \emph{Publications} dataset and \emph{AI publications} category. Looking up the institutional aliases and checking the year and completeness fields produced six series. DeepSeek had no matching publication record. I left it out of this comparison because an absent record could not establish zero output. Of the five listed firms with financial records, only Alphabet and Meta had matched paper counts. The group means and standardized heatmap in my feasibility sketch would have hidden which institutions actually contributed observations. I chose to show the counts for each named organization and compare complete years. I documented the remaining decisions for the proposal (Table~\ref{tab:contrib-qy-feasibility}).
+
+\begin{table}[H]
+\centering\small
+\caption{Two feasibility decisions that narrowed Chapter~2.}
+\label{tab:contrib-qy-feasibility}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Proposed comparison & What I found & Decision for the project \\
+\midrule
+Investment by firm or lab & The SEC files give spending by issuer. The private-investment tables aggregate funding across recipients. & Removed the investment panel. Used organization-specific sales or run rates for commercial comparisons. \\
+Business adoption by supplier & The U.S.\ Census survey identifies the size and sector of the business using AI. It does not identify a supplier or model. & Documented this limit for the group. Chapter~4 uses the national adoption series in its demand-side analysis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\paragraph{Dashboard design and interaction testing.}
+I used feedback on the diagram I drew for our first class discussion to revise the Plotly/Dash prototype. Its stock-price lines made comparing firms difficult, and the same color could represent different organizations across charts. I replaced prices with 225 monthly capitalization estimates for five issuers, matching each month's last available close to its historical share count. I extracted 17 full-year revenues from SEC filings and paired the two time-series charts with share bars. The two 2026 filings cover only Microsoft and NVIDIA. When I traced the apparent jump in Microsoft's share in the last bar back to these filings, I found that its denominator had lost three firms. The resulting layout (Figure~\ref{fig:contrib-ch2-dashboard}) lets a reader see how a firm can grow in dollars yet lose ground within the group (Section~\ref{sec:commercial-scale}, Table~\ref{tab:ch2-shares}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch2_dashboard.png}
-\caption{Delivered Chapter~2 dashboard (Qi Yingying). The global filters and all four analytical panels are visible together.}
+\caption{Delivered Chapter~2 dashboard. The filters on the left apply across all four panels. The absolute and relative measures for listed firms occupy the central panel, and the private-lab, revenue-comparison and publication views appear on the right.}
 \label{fig:contrib-ch2-dashboard}
 \end{figure}
+
+The early revenue plot combined full-year sales with 34 lab run-rate observations. A lab's run rate annualizes its sales pace on a reporting date, whereas a filing totals an issuer's sales over the fiscal year. I separated the series, placed a dot at each lab observation, and added the linear/logarithmic switch. When I compared reports at the same December endpoints in 2024 and 2025, the linear view showed that OpenAI added more annualized dollars. On the log scale, Anthropic's larger proportional gain became visible. I still wanted to show the difference in absolute scale. I grouped the revenue tiles by organization type and used the latest observation available by the selected end year. Some labs occupied too little space for an internal label, so I specified external labels and left the exact amount and date available on hover. For the publication panel I kept the incomplete 2025 observations visible and distinguished them with a dashed segment. Matching sales to the two complete publication years revealed that Alphabet and Meta both grew sales while recording fewer indexed AI papers (Figures~\ref{fig:ch2-labs}--\ref{fig:ch2-papers}).
+
+\clearpage
+\paragraph{Dashboard design and interaction testing (continued).}
+In the Dash prototype, selecting a region of a plot could change both the organization and the time interval. I wanted to compare the selected company's trajectory with peers over the years the reader had chosen. I asked for a selection that picked organizations alone and left the others visible at lower opacity. When I moved the chapter into the shared ECharts site, I linked all four panels to the organization selected by a click, with a separate control to hide peers. My first tests exposed two failures. Clicking the valuation-share panel could make other views disappear, and clearing a selection could leave the lab curves grey after the other charts had recovered. I revised the shared selection logic and checked the following sequence. I selected one organization, clicked a second, changed the years, then cleared the chart selection. The second click replaced the first, and clearing restored the prior organizations while keeping the current years. I also checked that hiding peers preserved each company's original share denominator. Figure~\ref{fig:contrib-qy-reset} shows the final select-and-clear behavior in the publication panel.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.475\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/contrib_qy_selected.png}
+  \caption{Alphabet selected}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.475\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/contrib_qy_cleared.png}
+  \caption{Selection cleared}
+\end{subfigure}
+\caption{Checking selection and reset with the years fixed at 2023--2025. Selecting Alphabet keeps its publication series prominent and dims the peers. Clearing the chart selection restores the organization colors over the same years.}
+\label{fig:contrib-qy-reset}
+\end{figure}
+
+\paragraph{Group feedback and report writing.}
+I reviewed the other dashboards and suggested common positions for titles, insights and controls, as well as equal heights for the two Chapter~3 overview charts. On a short desktop window (about $1466\times613$ pixels), I found that Chapter~2's fixed-height layout hid the lower legends. I restored scrolling for those window sizes and submitted the revisions through the group's pull-request workflow.
+
+I contributed to writing and reviewing the proposal, final report and AI usage report. I brought the source-coverage decisions into the proposal. Later, I reorganized the group's report material in \LaTeX{} so chapters, captions and cross-references followed a common structure. For Chapter~2 I ordered the analysis around questions that readers could answer from the figures, and checked the examples against the dashboard. For the AI usage report I selected representative prompts from my Copilot sessions and checked their English translations. In a future project I would specify what a filter should change, and what it should preserve, alongside each initial chart sketch. Testing those expectations early would have caught both the missing peers and the stale highlights before integration.
 
 \clearpage
 \subsection*{Wong Yan Yuet (3036656879)}
@@ -84,6 +130,7 @@ I developed Chapter~3 on training costs and academic participation. During the p
 \paragraph{Dashboard development and findings.}
 I built five views connecting model training costs, institutional funding, the sector of origin of notable models, training compute and lab spending (Section~\ref{sec:training-cost}, Figures~\ref{fig:ch3-costs}--\ref{fig:ch3-institutions}). The training-cost plot uses a logarithmic scale so smaller runs remain visible beside frontier models. I chose the estimated cost of a single GPT-4.5 training run as a reference for the funding chart and distinguished total institutional funding from the amount available for one run. I also standardized the industry and academia colors across the overview and dashboard, and added a reset control so readers could repeat comparisons after filtering or zooming.
 
+\clearpage
 \subsection*{Wang Ling (3036839055)}
 \addcontentsline{toc}{subsection}{Wang Ling}
 \paragraph{Topic development and data preparation.}
