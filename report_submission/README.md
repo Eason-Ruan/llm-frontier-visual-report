@@ -1,6 +1,6 @@
 # COMP7507 Group 3 — Report Deliverables & LaTeX Sources
 
-本目录存放 HKU COMP7507（2026–27 Sem 1）Group 3 最终报告的 **LaTeX 源码**、**编译后 PDF** 与 **Overleaf 源码打包**（已由 HTML 版本全面迁移至 LaTeX 学术排版，源自 PR #12 并补齐了课程评分标准要求的 `Highlights of work` 三要点、未实现计划与工具权衡讨论）。本版依照新的 Ch2 可行性材料与开发记录扩写 Qi Yingying 的个人贡献，并将正文各组子图改为 LaTeX 编号与图注。
+本目录存放 HKU COMP7507（2026–27 Sem 1）Group 3 最终报告的 **LaTeX 源码**、**编译后 PDF** 与 **Overleaf 源码打包**（已由 HTML 版本全面迁移至 LaTeX 学术排版，源自 PR #12 并补齐了课程评分标准要求的 `Highlights of work` 三要点、未实现计划与工具权衡讨论）。
 
 > **提交截止日期（Moodle）：2026 年 11 月 30 日**
 
