@@ -9,7 +9,7 @@
 ```text
 report_submission/
 ├── README.md                              # 本说明文档
-├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（共 25 页：Part I 第 1–15 页，References 第 16 页，Part II 第 17–25 页）
+├── COMP7507_Group3_Final_Report.pdf       # 最终报告 PDF（共 28 页：Part I 第 1–15 页，References 第 16 页，Part II 第 17–28 页）
 ├── COMP7507_Group3_AI_Usage_Report.pdf    # AI 使用披露报告 PDF（4 页）
 ├── COMP7507_Group3_LaTeX_Source.zip       # 可直接上传 Overleaf 编译的干净 LaTeX 源码压缩包
 └── latex_source/                          # 展开的可编辑 LaTeX 源码（支持 GitHub PR 逐行协作）
@@ -34,7 +34,7 @@ report_submission/
 - **各成员建议补充方向**：
   - **Ruan Lixin（Ch1 & 全站重构）**：展开 53.2% 许可证字符串映射排障、长按改横向拖拽交互迭代、Figma 落地与嵌入式/全屏状态保持机制，配 Ch1 交互状态截图与全站重构/Figma 对比图；
   - **Qi Yingying（Ch2）**：第 21–23 页已说明公司与模型名的匹配、可行性分析、Dashboard 2 的图表及交互迭代，以及报告整合工作，并配有完整仪表盘与筛选状态截图。
-  - **Wong Yan Yuet（Ch3）**：展开 288 条 Epoch 记录中 259 条缺失成本用 FLOP 代理推算的权衡、选择 GPT-4.5 作基准的思考、行业/学界色彩统一与 ECharts 调试过程，配 Ch3 完整仪表盘与筛选/缩放状态截图；
+  - **Wong Yan Yuet（Ch3）**：第 24–27 页已完成扩写，涵盖训练成本对数分析、生态 vs. 前沿增速辨析、GPT-4.5 基准压力测试、“Triple Moat” 三维扩展与反思，并配有 3 张 Ch3 实机/迭代截图（Figures 17–19）。
   - **Wang Ling（Ch4）**：展开放弃双轴改用对齐双面板的试错、构造 `Fixed 61` 固定队列排查名单扩张偏差、处理 140K 战报首尾残缺周与 BTOS 18.4% 抑制格子的取舍，配 Ch4 完整仪表盘与联动刷选/90% 置信区间截图。
 
 ## 三、当前全员完成进度
@@ -43,7 +43,7 @@ report_submission/
 | --- | --- | --- | --- | --- |
 | **Ruan Lixin** | 3036838453 | ✅ Ch1 故事线与实机图已整理 | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.1 & §2.2 |
 | **Qi Yingying** | 3036791019 | ✅ 第 4–8 页，含完整 dashboard、两组八联图与机构对比 | ✅ 第 21–23 页，含可行性表、完整 dashboard 与筛选状态对照 | ✅ 已完成 §2.3 |
-| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线与实机图已整理（学号已修正） | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.4（PR #14） |
+| **Wong Yan Yuet** | 3036656879 | ✅ Ch3 故事线与实机图已整理（学号已修正） | ✅ 第 24–27 页，含训练成本、融资基准与 Triple Moat 反思及 3 张实机图（Figures 17–19） | ✅ 已完成 §2.4（PR #14） |
 | **Wang Ling** | 3036839055 | ✅ Ch4 故事线与实机图已整理 | ⏳ 当前 ~0.4 页/0 图，待扩写至 2–3 页并配图提交 PR | ✅ 已完成 §2.5 |
 | **Huang Shan** | 3036807507 | ✅ Ch5 实机截图对比、Discussion 与 Conclusion 已定稿 | ✅ **已完成扩写（3 页 + 3 张实机图：Figures 12–14，可作全员模板）** | ✅ 已完成 Proposal、整合与报告阶段 |
 
